@@ -5479,13 +5479,109 @@
         document.querySelectorAll('[data-filter-menu].is-open').forEach((m) => m.classList.remove('is-open'));
       });
 
+      /* ---- SilidUI v2 additions (JM-owned) for API-backed data ----
+         Lets assets/js/api-client.js show server data in the existing
+         design without touching markup or CSS. */
+      function cardFromApi(f) {
+        const ext = (f.file_type || getFileExt(f.title)).toUpperCase();
+        const rec = {
+          id: 'api-' + f.id, ext, title: f.title, desc: f.description || '',
+          category: f.category && f.category.name ? f.category.name : f.category,
+          subject: f.subject, grade: f.grade_level, file: { size: f.file_size || 0 }
+        };
+        const art = buildUploadedCard(rec);
+        art.dataset.apiId = f.id;
+        delete art.dataset.fileId;
+        const by = art.querySelector('.card-byline');
+        if (by) by.innerHTML = `Uploaded by <strong>${esc(f.owner && f.owner.full_name ? f.owner.full_name : '')}</strong>`;
+        const pill = art.querySelector('.status-pill');
+        if (pill && f.status === 'flagged_for_revision') {
+          pill.className = 'status-pill status-pending';
+          pill.innerHTML = '<span class="status-dot"></span>Needs revision';
+        }
+        return art;
+      }
+      function renderTeacherFiles(files, { replace = true } = {}) {
+        const stack = document.getElementById('teacher-card-stack');
+        const addBtn = stack.querySelector('.add-new-card');
+        if (replace) stack.querySelectorAll('.content-card').forEach((c) => c.remove());
+        files.forEach((f) => stack.insertBefore(cardFromApi(f), addBtn || null));
+        applyTeacherFilters();
+      }
+      function prependTeacherFile(f) {
+        const stack = document.getElementById('teacher-card-stack');
+        stack.insertBefore(cardFromApi(f), stack.firstElementChild);
+        applyTeacherFilters();
+      }
+      // preview: { kind:'embed', url } | { kind:'xlsx_summary', sheets, rows, columns, header, sample_rows }
+      function openReaderWithPreview(title, meta, extra, preview) {
+        openReaderFor(title, meta, extra || {});
+        if (!preview) return;
+        readerDocPreview.style.display = 'none';
+        readerXlsxSummary.style.display = 'none';
+        readerLive.hidden = false;
+        if (preview.kind === 'embed' && /^https:\/\//.test(preview.url || '')) {
+          readerLive.innerHTML = '';
+          const fr = document.createElement('iframe');
+          fr.title = `Preview of ${title}`;
+          fr.src = preview.url;
+          fr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
+          fr.referrerPolicy = 'no-referrer';
+          readerLive.appendChild(fr);
+        } else if (preview.kind === 'xlsx_summary') {
+          const rows = [preview.header || []].concat(preview.sample_rows || []).slice(0, 4);
+          readerLive.innerHTML = `
+            <div class="xlsx-summary-grid">
+              <div class="xlsx-stat-tile"><div class="stat-big">${esc((preview.sheets || []).length)}</div><div class="stat-label">Sheets</div></div>
+              <div class="xlsx-stat-tile"><div class="stat-big">${esc(preview.rows ?? '–')}</div><div class="stat-label">Rows (Sheet 1)</div></div>
+              <div class="xlsx-stat-tile"><div class="stat-big">${esc(preview.columns ?? '–')}</div><div class="stat-label">Columns</div></div>
+            </div>
+            <p class="xlsx-note"><strong>Sheets:</strong> ${(preview.sheets || []).map(esc).join(' · ')}</p>
+            <table class="xlsx-mini-table"><tbody>${rows.map((r, ri) => `<tr>${Array.from(r).slice(0, 5).map((c) => ri === 0 ? `<th>${esc(c ?? '')}</th>` : `<td>${esc(c ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table>
+            <p class="xlsx-note">Excel files show a summary only. Download the file to work with the full spreadsheet.</p>`;
+        } else {
+          readerLive.hidden = true;
+          readerLiveNote.hidden = false;
+          readerLiveNote.textContent = 'Preview is not available for this file. Download it to open.';
+        }
+      }
+      function showPreviewError(message) {
+        readerLive.hidden = true;
+        readerLiveNote.hidden = false;
+        readerLiveNote.textContent = message || 'Preview could not load. Download the file to open it.';
+      }
+      function setUploadProgress(pct, label) {
+        upProgWrap.hidden = false;
+        upProgFill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+        upProgLabel.textContent = label || `Uploading… ${Math.round(pct)}%`;
+      }
+      function finishUpload(ok, message) {
+        if (ok) { closeAllModals(); resetUpload(); }
+        else { upSubmit.disabled = false; upProgWrap.hidden = true; setErr(upFileErr, null, message || 'Upload failed. Try again.'); }
+        if (message) showToast(message);
+      }
+      function getUploadForm() {
+        return {
+          file: selectedFile, title: upTitle.value.trim(), description: upDesc.value.trim(),
+          category: document.getElementById('up-category').value,
+          subject: document.getElementById('up-subject').value,
+          grade_level: document.getElementById('up-grade').value,
+          error: validateFile(selectedFile) || (!upTitle.value.trim() ? 'title' : '') || (!upDesc.value.trim() ? 'description' : '')
+        };
+      }
+
       /* Stable UI seam for assets/js/api-client.js (backend wiring).
          The API client calls these instead of editing markup or styles. */
       window.SilidUI = Object.freeze({
         showToast, showScreen, openModal, closeAllModals,
         openReaderFor, buildUploadedCard, applyTeacherFilters, esc, catPill, fmtSize,
         registerUploadedFile: (rec) => uploadedFiles.set(rec.id, rec),
-        teacherCardStack: () => document.getElementById('teacher-card-stack')
+        teacherCardStack: () => document.getElementById('teacher-card-stack'),
+        // v2 — API-backed rendering (see docs/SILID-SPEC.md §10a)
+        cardFromApi, renderTeacherFiles, prependTeacherFile,
+        openReaderWithPreview, showPreviewError,
+        setUploadProgress, finishUpload, getUploadForm,
+        version: 2
       });
 
       // Resolve the screen to show on first load: a shared/bookmarked link
