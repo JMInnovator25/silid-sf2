@@ -1,3 +1,4 @@
+import { loginHandler, logoutHandler, meHandler } from './sessions';
 import { randomBytes } from 'node:crypto';
 import { app } from '@azure/functions';
 import { Pool } from 'pg';
@@ -83,3 +84,6 @@ export function signupHandler(db: Pool, send: SendVerification = sendVerificatio
 const db = new Pool({ connectionString: process.env.DATABASE_URL });
 app.http('signup', { route: 'auth/signup', methods: ['POST', 'OPTIONS'], authLevel: 'anonymous', handler: signupHandler(db) });
 app.http('verify', { route: 'auth/verify', methods: ['POST', 'OPTIONS'], authLevel: 'anonymous', handler: verifyHandler(db) });
+app.http('login', { route: 'auth/login', methods: ['POST', 'OPTIONS'], authLevel: 'anonymous', handler: loginHandler(db) });
+app.http('logout', { route: 'auth/logout', methods: ['POST', 'OPTIONS'], authLevel: 'anonymous', handler: logoutHandler(db) });
+app.http('me', { route: 'me', methods: ['GET', 'OPTIONS'], authLevel: 'anonymous', handler: meHandler(db) });
