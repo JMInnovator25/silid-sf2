@@ -5,9 +5,11 @@
   "engines": { "node": "22.x" },
   "main": "dist/index.js",
   "scripts": {
-    "compile": "tsc --strict --target ES2022 --module Node16 --moduleResolution Node16 --rootDir src --outDir dist src/index.ts",
+    "compile": "tsc --strict --target ES2022 --module Node16 --moduleResolution Node16 --rootDir src --outDir dist src/index.ts src/db/migrate.ts",
     "build": "npm run compile",
     "lint": "npm run compile -- --noEmit --noUnusedLocals --noUnusedParameters",
+    "migrate:up": "npm run build && node dist/db/migrate.js up",
+    "migrate:down": "npm run build && node dist/db/migrate.js down",
     "prestart": "npm run build",
     "start": "func start",
     "pretest": "npm run build",
