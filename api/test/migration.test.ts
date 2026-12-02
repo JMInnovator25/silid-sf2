@@ -1,14 +1,16 @@
 import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { connection } from '../src/db/migrate';
 import { expect, test } from 'vitest';
 
 test('migration 001 is reversible, repeatable and enforces repository invariants', () => {
   const database = process.env.DATABASE_URL;
   if (!database) throw new Error('Set DATABASE_URL to a PostgreSQL test database.');
   const schema = 'migration_' + randomUUID().replaceAll('-', '');
-  const env = { ...process.env, PGDATABASE: database, PGOPTIONS: '-c search_path=' + schema };
+  const target = connection(database);
+  const env = { ...target.env, PGOPTIONS: '-c search_path=' + schema };
   function query(sql: string): string {
-    return execFileSync('psql', ['-XAtq', '-v', 'ON_ERROR_STOP=1'], {
+    return execFileSync('psql', [...target.args, '-XAtq', '-v', 'ON_ERROR_STOP=1'], {
       input: sql, env, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe']
     }).trim();
   }

@@ -2,6 +2,17 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+export function connection(database: string) {
+  const target = new URL(database);
+  const password = decodeURIComponent(target.password) || target.searchParams.get('password');
+  target.password = '';
+  target.searchParams.delete('password');
+  return {
+    args: ['--dbname', target.toString()],
+    env: password ? { ...process.env, PGPASSWORD: password } : process.env
+  };
+}
+
 function migrate(direction: string | undefined): void {
   if (direction !== 'up' && direction !== 'down') throw new Error('Choose up or down.');
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required.');
@@ -19,11 +30,12 @@ function migrate(direction: string | undefined): void {
     applied ? 'INSERT INTO schema_migrations VALUES (1);' : 'DELETE FROM schema_migrations WHERE version = 1;',
     '\\endif', 'COMMIT;'
   ].join('\n');
-  const result = spawnSync('psql', ['-X', '-q', '-v', 'ON_ERROR_STOP=1'], {
+  const target = connection(process.env.DATABASE_URL);
+  const result = spawnSync('psql', [...target.args, '-X', '-q', '-v', 'ON_ERROR_STOP=1'], {
     input: script, stdio: ['pipe', 'inherit', 'inherit'],
-    env: { ...process.env, PGDATABASE: process.env.DATABASE_URL }
+    env: target.env
   });
   if (result.error) throw result.error;
   process.exitCode = result.status ?? 1;
 }
-migrate(process.argv[2]);
+if (require.main === module) migrate(process.argv[2]);
