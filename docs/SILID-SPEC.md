@@ -50,7 +50,7 @@ Teachers in SF2 District share classroom materials in one place instead of scatt
 - **Frontend:** single static `index.html` (vanilla HTML/CSS/JS), viewer libs vendored and pinned (mammoth, JSZip, SheetJS from cdn.sheetjs.com — not the stale npm `xlsx`).
 - **API:** Node 22 LTS · TypeScript · Azure Functions v4 programming model.
 - **Libraries (approved):** `@azure/functions`, `pg`, `argon2`, `zod`, `@microsoft/microsoft-graph-client`, `@azure/identity`, `nodemailer`, `vitest`. Office/XLSX parsers: approved in principle, exact package proposed in task 08 PR.
-- **DB:** PostgreSQL (host TBD: Azure Database for PostgreSQL or Neon).
+- **DB:** PostgreSQL on Neon Free for the 100-user pilot.
 - **CI/CD:** GitHub Actions — `ci.yml` on every PR, `deploy-api.yml` on `main`.
 
 ---
@@ -221,7 +221,7 @@ Frontend: backend code never edits `index.html` design (§10a); wiring lives in 
 |---|---|---|---|
 | O1 | OneDrive tenant, drive id, root folder id, Entra admin consent | JM | Sprint 1b |
 | O2 | SMTP / email provider for verification mail | JM | live signup |
-| O3 | PostgreSQL host (Azure vs Neon) | JM | deploy |
+| O3 | Neon pilot project and deployment connection secret | JM | deploy |
 | O4 | SF2 District school list for seed data | JM | migration seed (placeholders until then) |
 | O5 | Custom domain → switch to cookie sessions (ADR-0002) | JM | later version |
 | O6 | Exact Office/XLSX parser packages | Codex → JM | task 08 |
