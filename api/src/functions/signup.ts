@@ -1,3 +1,4 @@
+import { taxonomyHandler } from './taxonomy';
 import { loginHandler, logoutHandler, meHandler } from './sessions';
 import { randomBytes } from 'node:crypto';
 import { app } from '@azure/functions';
@@ -87,3 +88,4 @@ app.http('verify', { route: 'auth/verify', methods: ['POST', 'OPTIONS'], authLev
 app.http('login', { route: 'auth/login', methods: ['POST', 'OPTIONS'], authLevel: 'anonymous', handler: loginHandler(db) });
 app.http('logout', { route: 'auth/logout', methods: ['POST', 'OPTIONS'], authLevel: 'anonymous', handler: logoutHandler(db) });
 app.http('me', { route: 'me', methods: ['GET', 'OPTIONS'], authLevel: 'anonymous', handler: meHandler(db) });
+app.http('taxonomy', { route: 'taxonomy', methods: ['GET', 'OPTIONS'], authLevel: 'anonymous', handler: taxonomyHandler(db) });
