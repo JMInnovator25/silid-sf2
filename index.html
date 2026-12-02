@@ -2496,6 +2496,267 @@
     #preview-download-btn.is-highlight { padding-inline:26px; box-shadow:0 0 0 4px #D9CCFB, 0 8px 20px rgba(91,46,201,.35); animation:dlPulse 1.8s ease-in-out 2; }
     @keyframes dlPulse { 50% { box-shadow:0 0 0 8px #EDE7FD, 0 8px 20px rgba(91,46,201,.35); } }
     @media (prefers-reduced-motion: reduce) { .side-panel .modal-card, #preview-download-btn.is-highlight { animation:none; } }
+  
+    /* ===== Sprint 2.1 — hero typography, district seal, 5-card grid ===== */
+    .welcome-hero-title {
+      font-size: clamp(2.05rem, 3.7vw, 3.15rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .hero-line { display: block; }
+    .hero-line-lead {
+      margin-top: 0.12em;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+    .hero-accent-lead {
+      color: #B45309;
+      font-weight: 800;
+    }
+    .welcome-hero-desc { max-width: 58ch; }
+
+    .hero-district-seal {
+      position: absolute;
+      z-index: 4;
+      bottom: 4%;
+      right: 0;
+      width: clamp(96px, 11vw, 132px);
+      aspect-ratio: 1 / 1;
+      margin: 0;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 5px;
+      box-shadow: 0 0 0 1px var(--border-subtle), 0 14px 32px rgba(26, 26, 46, 0.16);
+    }
+    .hero-district-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .welcome-feature-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .welcome-feature-grid > .welcome-feature-card { grid-column: span 2; }
+    .welcome-feature-grid > .welcome-feature-card:nth-child(4),
+    .welcome-feature-grid > .welcome-feature-card:nth-child(5) { grid-column: span 3; }
+    .welcome-feature-card h3 { text-wrap: balance; line-height: 1.3; }
+    .welcome-feature-card p { max-width: 42ch; }
+
+    @media (max-width: 980px) {
+      .welcome-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .welcome-feature-grid > .welcome-feature-card,
+      .welcome-feature-grid > .welcome-feature-card:nth-child(4) { grid-column: span 1; }
+      .welcome-feature-grid > .welcome-feature-card:nth-child(5) { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .welcome-feature-grid { grid-template-columns: 1fr; }
+      .welcome-feature-grid > .welcome-feature-card:nth-child(5) { grid-column: auto; }
+      .hero-district-seal { bottom: 96px; right: 4px; width: 80px; }
+    }
+  
+    .school-head-title { font-weight: 500; color: var(--text-secondary); }
+  
+    /* ===== SF2 District vision band ===== */
+    .vision-band {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(48px, 7vw, 80px) 0;
+      background: linear-gradient(160deg, #241452 0%, #33197A 55%, #3D1E8F 100%);
+      color: #FFFFFF;
+    }
+    .vision-band::before {
+      content: '';
+      position: absolute;
+      width: 640px; height: 640px;
+      left: 50%; top: 0;
+      transform: translate(-50%, -38%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 180, 40, 0.28) 0%, rgba(245, 180, 40, 0) 68%);
+      pointer-events: none;
+    }
+    .vision-grid {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      gap: clamp(20px, 3vw, 28px);
+    }
+    .vision-seal {
+      margin: 0;
+      width: clamp(120px, 13vw, 168px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 7px;
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 22px 48px rgba(0, 0, 0, 0.35);
+    }
+    .vision-seal img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+    .vision-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FCD34D;
+      margin-bottom: 14px;
+    }
+    .vision-motto {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.06;
+      text-wrap: balance;
+      letter-spacing: -0.03em;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .vision-line { display: block; }
+    .vision-verb { color: #FFFFFF; font-weight: 800; }
+    .vision-line:nth-child(3) .vision-verb { color: #FCD34D; }
+    .vision-source {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+    .vision-eyebrow { margin-bottom: 10px; }
+  
+    /* ===== Taste/impeccable pass: hover, press, focus, entrance ===== */
+    .welcome-feature-card:hover { transform: translateY(-2px); }
+    .welcome-feature-card p { text-wrap: pretty; }
+    .card-cta-link { min-height: 44px; transition: background 0.16s ease, transform 0.12s ease; }
+    .card-cta-link:active { transform: scale(0.97); }
+    .card-cta-link:focus-visible { outline: 3px solid #B9A2F5; outline-offset: 2px; }
+    .card-cta-link span[aria-hidden] { transition: transform 0.16s ease; }
+    .card-cta-link:hover span[aria-hidden] { transform: translateX(3px); }
+
+    @keyframes heroRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .welcome-hero-grid > div:first-child > * { animation: heroRise 0.6s cubic-bezier(.2,.7,.2,1) both; }
+    .welcome-hero-grid > div:first-child > *:nth-child(2) { animation-delay: 0.06s; }
+    .welcome-hero-grid > div:first-child > *:nth-child(3) { animation-delay: 0.12s; }
+    .welcome-hero-grid > div:first-child > *:nth-child(n+4) { animation-delay: 0.18s; }
+    .hero-visual-stage { animation: heroRise 0.7s 0.1s cubic-bezier(.2,.7,.2,1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-hero-grid > div:first-child > *, .hero-visual-stage { animation: none; }
+      .welcome-feature-card:hover, .card-cta-link:active, .card-cta-link:hover span[aria-hidden] { transform: none; }
+    }
+  
+    .profile-role .profile-position,
+    .profile-role .profile-org { display: block; }
+    .profile-role .profile-position { font-weight: 700; color: var(--text-primary); }
+    .profile-role .profile-org { margin-top: 1px; }
+  
+    /* ===== Repo management: file preview & download ===== */
+    .mgmt-file-row { align-items: center; }
+    .mgmt-file-main { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 280px; }
+    .mgmt-file-type {
+      flex-shrink: 0;
+      width: 42px; height: 48px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      display: grid; place-items: center;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em;
+      color: var(--accent-solid);
+      box-shadow: 0 0 0 1px var(--border-subtle);
+    }
+    .mgmt-file-text { min-width: 0; }
+    .mgmt-file-text .card-title { font-size: 0.92rem; overflow-wrap: anywhere; }
+    .mgmt-file-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; flex: 1 1 100%; padding-left: 54px; }
+    .mgmt-file-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mgmt-tool-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 44px; padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font: inherit; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    .mgmt-tool-btn svg { color: var(--accent-solid); }
+    .mgmt-tool-btn:hover { background: var(--accent-soft-bg); border-color: #D9CCFB; }
+    .mgmt-tool-btn:active { transform: scale(0.97); }
+    .mgmt-tool-btn:focus-visible { outline: 3px solid #B9A2F5; outline-offset: 2px; }
+    .mgmt-file-tools .btn-soft-rose, .mgmt-file-tools .btn-soft-purple { min-height: 44px; }
+    @media (max-width: 560px) {
+      .mgmt-file-actions { padding-left: 0; }
+      .mgmt-tool-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .mgmt-tool-btn { width: 44px; padding: 0; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { .mgmt-tool-btn:active { transform: none; } }
+  
+    .mgmt-school-switch { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+    .mgmt-school-switch .form-select { flex: 1; min-height: 48px; font-weight: 700; }
+    .mgmt-school-nav { display: flex; gap: 8px; }
+    .mgmt-school-nav .mgmt-tool-btn { width: 48px; height: 48px; padding: 0; justify-content: center; }
+    .mgmt-school-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 0.88rem; color: var(--text-secondary); }
+    .mgmt-school-meta strong { color: var(--text-primary); }
+    .mgmt-empty { padding: 18px; border: 1px dashed var(--border-input); border-radius: 14px; color: var(--text-secondary); font-size: 0.9rem; text-align: center; }
+    .mgmt-empty[hidden], #mgmt-files-list[hidden], .roster-row[hidden] { display: none; }
+  
+    /* ===== 7 categories + sample file details ===== */
+    .cat-im { background:#DDF4F1; color:#0F6B63; border-color:#B5E4DD; }
+    .cat-rs { background:#ECEFF4; color:#334155; border-color:#D5DBE5; }
+    .card-flag { font-size:0.84rem; line-height:1.5; color:#8A4200; background:#FFF6E8; border:1px solid #FBD9B0; border-radius:10px; padding:8px 12px; margin:0 0 8px; }
+    .live-preview-title { font-size:0.9rem; font-weight:700; color:var(--text-primary); }
+    .live-preview-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.78rem; color:var(--text-secondary); margin-top:6px; }
+    .live-preview-meta .cat-pill { padding:2px 9px; font-size:0.7rem; }
+    .dt-meta .cat-pill { padding:1px 8px; font-size:0.68rem; margin-right:4px; }
+    [data-save-repo]:disabled { opacity:0.75; cursor:default; }
+  
+    /* ===== Profile card: editable photo + gradient highlight ===== */
+    .profile-card-hl { position: relative; overflow: hidden; }
+    .profile-card-hl::before {
+      content: ''; position: absolute; inset: 0 0 auto 0; height: 150px; pointer-events: none;
+      background: var(--hl-band);
+      -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+      mask-image: linear-gradient(to bottom, #000 35%, transparent);
+    }
+    .profile-card-hl > * { position: relative; }
+    .hl-teacher  { --hl-ring: conic-gradient(from 210deg, #7C3AED, #DB2777, #F59E0B, #7C3AED); --hl-band: linear-gradient(120deg, rgba(124,58,237,.14), rgba(219,39,119,.10) 55%, rgba(255,255,255,0)); }
+    .hl-school   { --hl-ring: conic-gradient(from 210deg, #DB2777, #F59E0B, #FB7185, #DB2777); --hl-band: linear-gradient(120deg, rgba(219,39,119,.13), rgba(245,158,11,.11) 55%, rgba(255,255,255,0)); }
+    .hl-district { --hl-ring: conic-gradient(from 210deg, #2563EB, #7C3AED, #22D3EE, #2563EB); --hl-band: linear-gradient(120deg, rgba(37,99,235,.13), rgba(124,58,237,.10) 55%, rgba(255,255,255,0)); }
+
+    .avatar-edit { position: relative; flex-shrink: 0; padding: 3px; border-radius: 50%; background: var(--hl-ring, var(--accent-gradient)); }
+    .avatar-lg { width: 56px; height: 56px; font-size: 1.05rem; }
+    .avatar-edit [data-avatar-btn] {
+      border: 3px solid #FFFFFF; cursor: pointer; padding: 0; overflow: hidden; position: relative;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .avatar-edit [data-avatar-btn]:hover { transform: scale(1.04); box-shadow: 0 6px 16px rgba(26,26,46,.18); }
+    .avatar-edit [data-avatar-btn]:active { transform: scale(0.97); }
+    .avatar-edit [data-avatar-btn]:focus-visible { outline: 3px solid #B9A2F5; outline-offset: 3px; }
+    .avatar-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .avatar-img[hidden], .avatar-initials[hidden] { display: none; }
+    .avatar-cam {
+      position: absolute; right: -1px; bottom: -1px; width: 22px; height: 22px; border-radius: 50%;
+      display: grid; place-items: center; background: #FFFFFF; color: var(--accent-solid);
+      box-shadow: 0 1px 4px rgba(26,26,46,.25); pointer-events: none;
+    }
+    .avatar-remove {
+      margin-top: 4px; padding: 0; border: 0; background: none; cursor: pointer;
+      font: inherit; font-size: 0.74rem; font-weight: 700; color: var(--accent-soft-text);
+      text-decoration: underline; text-underline-offset: 2px; min-height: 24px;
+    }
+    .avatar-remove[hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) { .avatar-edit [data-avatar-btn]:hover, .avatar-edit [data-avatar-btn]:active { transform: none; } }
+  
+    .cat-locked { background:#F1F1F6; color:#3F3F55; border-color:#DCDCE6; gap:5px; }
+    .mgmt-locked { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 14px; border-radius:999px; background:#F1F1F6; color:#3F3F55; font-size:0.82rem; font-weight:700; }
+    .btn-ghost-download:disabled { opacity:0.7; cursor:not-allowed; display:inline-flex; align-items:center; gap:5px; }
+    .restricted-panel { padding:28px 22px; text-align:center; }
+    .restricted-panel strong { display:block; font-size:1rem; color:var(--text-primary); margin-bottom:6px; }
+    .restricted-panel p { font-size:0.9rem; color:var(--text-secondary); max-width:46ch; margin:0 auto; line-height:1.55; }
+    #preview-download-btn[hidden] { display:none; }
+  
+    /* ===== BNHS roster ===== */
+    .roster-count { font-size: 0.84rem; color: var(--text-secondary); margin: -4px 0 6px; }
+    .roster-count[hidden], #mgmt-roster-list[hidden] { display: none; }
+    .roster-scroll { max-height: 560px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+    .roster-row .person-info { flex: 1; min-width: 0; }
+    .roster-row .person-meta { overflow-wrap: anywhere; }
+    .status-idle { background: #F1F1F6; color: #52526B; white-space: nowrap; }
+    .status-idle .status-dot { background: #A1A1B5; }
+    .people-more { font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px; }
   </style>
   <!-- API-WIRING:HEAD:START — backend agents may edit ONLY between these markers (CSP meta, api script tag). Design is frozen. -->
   <!-- API-WIRING:HEAD:END -->
@@ -2550,7 +2811,7 @@
         <div class="welcome-container utility-strip-inner">
           <div class="utility-item">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>San Francisco District II · Aurora, Region IV-A</span>
+            <span>San Francisco District II · San Francisco, Quezon · Region IV-A</span>
           </div>
           <div class="utility-item">
             <span class="utility-pill">DepEd MATATAG Aligned · Project Likha</span>
@@ -2609,10 +2870,11 @@
             <div>
               <span class="eyebrow-pill">SF2 · PROJECT LIKHA REPOSITORY</span>
               <h1 id="welcome-hero-h1" class="welcome-hero-title">
-                Every SF2 lesson plan, organized and ready to <span class="hero-accent-underline">teach.</span>
+                <span class="hero-line">Every Teacher Enjoys to <span class="hero-accent-underline">Teach,</span></span>
+                <span class="hero-line hero-line-lead">Every School Leader Inspire to <span class="hero-accent-lead">lead.</span></span>
               </h1>
               <p class="welcome-hero-desc">
-                Silid is the centralized digital repository for San Francisco District II. Upload MATATAG-aligned DLPs, verify school submissions, and discover classroom-tested modules across all 12 SF2 schools.
+                Empowering every teacher to enjoy teaching and every school leader to inspire—through a unified digital repository that organizes, verifies, and distributes contextualized lesson plans, instructional materials, and supervisory plans across schools.
               </p>
 
               <!-- Dedicated 3-Role Login Dock -->
@@ -2643,7 +2905,7 @@
               <!-- 3-Column Proof Metrics Strip -->
               <div class="proof-metrics-grid">
                 <div class="proof-metric-card">
-                  <div class="proof-metric-num">12 SF2 Schools</div>
+                  <div class="proof-metric-num">13 SF2 Schools</div>
                   <div class="proof-metric-label">Connected repositories</div>
                 </div>
                 <div class="proof-metric-card">
@@ -2659,13 +2921,16 @@
 
             <!-- Right Column: Transparent-Background Theme-Adapted Online Library SVG -->
             <div class="hero-visual-stage">
+              <figure class="hero-district-seal">
+                <img src="assets/img/sf2-district-logo.jpg" width="370" height="370" alt="San Francisco District II, San Francisco, Quezon — official district seal" decoding="async" fetchpriority="high" />
+              </figure>
               <div class="hero-float-badge hero-badge-top">
                 <div class="badge-icon-box" style="background:var(--status-published-bg);color:var(--status-published-text);" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
                 <div>
-                  <div style="font-size:0.82rem;font-weight:800;color:var(--text-primary);">MATATAG MELCs</div>
-                  <div style="font-size:0.72rem;color:var(--text-secondary);">Quarter 2 Ready</div>
+                  <div style="font-size:0.82rem;font-weight:800;color:var(--text-primary);">MATATAG Competencies</div>
+                  <div style="font-size:0.72rem;color:var(--text-secondary);">Term 2 · BOW-aligned</div>
                 </div>
               </div>
 
@@ -2950,14 +3215,33 @@
           </div>
         </section>
 
-        <!-- SECTION 2: WHY SF2 SCHOOLS USE SILID (#welcome-features) -->
+        <!-- SECTION 1b: SF2 DISTRICT VISION (#welcome-vision) -->
+        <section id="welcome-vision" class="vision-band" aria-labelledby="welcome-vision-h2">
+          <div class="welcome-container vision-grid">
+            <figure class="vision-seal">
+              <img src="assets/img/sf2-district-logo.jpg" width="370" height="370" loading="lazy" decoding="async"
+                   alt="Official seal of San Francisco District II, San Francisco, Quezon" />
+            </figure>
+            <div class="vision-copy">
+              <p class="vision-eyebrow">San Francisco District II · Our Vision</p>
+              <h2 id="welcome-vision-h2" class="vision-motto">
+                <span class="vision-line"><span class="vision-verb">Lead</span> in silence,</span>
+                <span class="vision-line"><span class="vision-verb">Inspire</span> with purpose,</span>
+                <span class="vision-line">and <span class="vision-verb">Rise</span> to excellence.</span>
+              </h2>
+              <p class="vision-source">Schools Division of Quezon · Region IV-A CALABARZON</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: WHY SF2 SCHOOLS USE SILID (#welcome-features) — 5 learning-outcome cards -->
         <section id="welcome-features" class="welcome-section" aria-labelledby="welcome-features-h2">
           <div class="welcome-container">
             <div class="welcome-section-head">
               <span class="eyebrow-pill">CORE CAPABILITIES</span>
               <h2 id="welcome-features-h2" class="welcome-h2">Why SF2 Schools Use Silid</h2>
               <p class="welcome-sub">
-                Built specifically for San Francisco District II educators to organize lesson plans, streamline school-level quality review, and share resources across campuses.
+                Five ways San Francisco District II turns shared resources into better learning outcomes—from the lesson plan on a teacher's desk to the research that shapes district practice.
               </p>
             </div>
 
@@ -2988,8 +3272,8 @@
                     <rect x="20" y="125" width="7" height="8" rx="1" fill="#703224" />
                   </svg>
                 </div>
-                <h3>Centralized Lesson Plans</h3>
-                <p>Keep DLPs, self-learning modules, slide decks, and rubrics neatly organized by subject, quarter, and grade level.</p>
+                <h3>Centralized Lesson Plans &amp; Instructional Materials</h3>
+                <p>DLPs, modules, and slide decks in one organized place, so teachers spend less time searching and more time on instruction that lifts learning outcomes.</p>
                 <button type="button" class="card-cta-link" data-target="screen-teacher">
                   <span>Open Teacher Dashboard</span>
                   <span aria-hidden="true">→</span>
@@ -3029,10 +3313,10 @@
                     <rect x="20" y="134" width="120" height="6" rx="1.5" fill="#35495E" />
                   </svg>
                 </div>
-                <h3>School-Level Review</h3>
-                <p>School Admins verify quality and MATATAG alignment before publishing approved resources with clear status badges.</p>
-                <button type="button" class="card-cta-link" data-target="screen-school-admin">
-                  <span>Open School Admin</span>
+                <h3>Contextualized Learning Resources</h3>
+                <p>Materials built around learners' own community, language, and local context make lessons meaningful—helping more learners master the competencies.</p>
+                <button type="button" class="card-cta-link" data-target="screen-search">
+                  <span>Browse Resources</span>
                   <span aria-hidden="true">→</span>
                 </button>
               </article>
@@ -3061,10 +3345,62 @@
                     <polygon points="90,91 114,91 128,108 104,108" fill="#FFD4AA" />
                   </svg>
                 </div>
-                <h3>District-Wide Discovery</h3>
-                <p>Search across all 12 SF2 schools and save verified teaching materials directly to your personal repository.</p>
+                <h3>District-Wide Assessment</h3>
+                <p>Common assessment tools and rubrics across schools let teachers and leaders monitor learners' progress each term and spot learning gaps early.</p>
                 <button type="button" class="card-cta-link" data-target="screen-search">
-                  <span>Open District Search</span>
+                  <span>View Assessments</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </article>
+              <!-- Card 4: Intervention Materials (Lifebuoy + rising steps SVG) -->
+              <article class="welcome-feature-card">
+                <div class="welcome-illo-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 160 160" fill="none">
+                    <circle cx="80" cy="80" r="56" fill="#E6F4EA" />
+                    <rect x="30" y="112" width="26" height="22" rx="2" fill="#7CC4A0" />
+                    <rect x="56" y="94" width="26" height="40" rx="2" fill="#3FA676" />
+                    <rect x="82" y="74" width="26" height="60" rx="2" fill="#1F7A52" />
+                    <rect x="22" y="134" width="116" height="6" rx="1.5" fill="#35495E" />
+                    <circle cx="112" cy="50" r="22" fill="#FF5A4E" />
+                    <circle cx="112" cy="50" r="11" fill="#E6F4EA" />
+                    <path d="M112 28v11M112 61v11M90 50h11M123 50h11" stroke="#FFFFFF" stroke-width="7" />
+                    <path d="M40 104l18-18 16 10 22-24" stroke="#F89A1C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M88 72h9v9" stroke="#F89A1C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <h3>Intervention Materials</h3>
+                <p>Ready-to-use remediation and enrichment materials help teachers reach learners who need extra support—closing gaps and raising learning outcomes.</p>
+                <button type="button" class="card-cta-link" data-target="screen-teacher">
+                  <span>Find Interventions</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </article>
+
+              <!-- Card 5: Research (Flask + chart + lightbulb SVG) -->
+              <article class="welcome-feature-card">
+                <div class="welcome-illo-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 160 160" fill="none">
+                    <circle cx="80" cy="80" r="56" fill="#EDE7FD" />
+                    <rect x="26" y="58" width="62" height="74" rx="4" fill="#FFFFFF" />
+                    <rect x="34" y="68" width="34" height="5" rx="2.5" fill="#5B2EC9" />
+                    <rect x="34" y="78" width="46" height="3.5" rx="1.75" fill="#C9BCF5" />
+                    <rect x="38" y="108" width="8" height="16" rx="1.5" fill="#85C7FF" />
+                    <rect x="50" y="98" width="8" height="26" rx="1.5" fill="#008CFF" />
+                    <rect x="62" y="90" width="8" height="34" rx="1.5" fill="#5B2EC9" />
+                    <path d="M108 40h14M111 40v22l-16 30a6 6 0 0 0 5 9h30a6 6 0 0 0 5-9l-16-30V40" fill="#FFFFFF" stroke="#35495E" stroke-width="3" stroke-linejoin="round" />
+                    <path d="M101 82h38l6 11a4 4 0 0 1-3.5 6h-43a4 4 0 0 1-3.5-6z" fill="#3BC49E" />
+                    <circle cx="113" cy="89" r="3" fill="#FFFFFF" />
+                    <circle cx="124" cy="92" r="2" fill="#FFFFFF" />
+                    <circle cx="44" cy="40" r="13" fill="#FFCE67" />
+                    <rect x="39" y="52" width="10" height="7" rx="1.5" fill="#637384" />
+                    <path d="M44 20v-6M28 26l-4-4M60 26l4-4" stroke="#F89A1C" stroke-width="3" stroke-linecap="round" />
+                    <rect x="20" y="134" width="120" height="6" rx="1.5" fill="#35495E" />
+                  </svg>
+                </div>
+                <h3>Research</h3>
+                <p>Action research and classroom innovations shared district-wide improve learning outcomes and teaching practice—so every school can adopt and adapt what works.</p>
+                <button type="button" class="card-cta-link" data-target="screen-search">
+                  <span>Explore Research</span>
                   <span aria-hidden="true">→</span>
                 </button>
               </article>
@@ -3091,49 +3427,19 @@
                 <button type="button" class="subject-tab-btn" data-preview-subject="Science" role="tab" aria-selected="false">Science</button>
                 <button type="button" class="subject-tab-btn" data-preview-subject="Mathematics" role="tab" aria-selected="false">Mathematics</button>
                 <button type="button" class="subject-tab-btn" data-preview-subject="English" role="tab" aria-selected="false">English</button>
+                <button type="button" class="subject-tab-btn" data-preview-subject="Filipino" role="tab" aria-selected="false">Filipino</button>
               </div>
 
               <div id="welcome-live-cards" class="live-preview-cards">
-                <button type="button" class="live-preview-item tint-lavender" data-preview-cat="Araling Panlipunan" data-inspect-title="Q2 Araling Panlipunan 8 — Panahon ng Eksplorasyon DLP.pdf" data-inspect-meta="Quarter 2 · Grade 8 · Lesson Plan · San Francisco NHS · Uploaded by Maria Clara Santos">
-                  <div>
-                    <div style="font-size:0.9rem;font-weight:700;color:var(--text-primary);">Q2 Araling Panlipunan 8 — Panahon ng Eksplorasyon DLP.pdf</div>
-                    <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">San Francisco NHS · Grade 8 · Lesson Plan</div>
-                  </div>
-                  <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-                </button>
-
-                <button type="button" class="live-preview-item tint-rose" data-preview-cat="Science" data-inspect-title="Grade 6 Science — Tropical Weather Patterns DLP.pdf" data-inspect-meta="Quarter 2 · Grade 6 · Lesson Plan · Aurora Central ES · Uploaded by Ramon Dela Cruz">
-                  <div>
-                    <div style="font-size:0.9rem;font-weight:700;color:var(--text-primary);">Grade 6 Science — Tropical Weather Patterns DLP.pdf</div>
-                    <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">Aurora Central ES · Grade 6 · Lesson Plan</div>
-                  </div>
-                  <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-                </button>
-
-                <button type="button" class="live-preview-item tint-blue" data-preview-cat="Mathematics" data-inspect-title="Grade 9 Mathematics — Quadratic Functions Slide Deck.pptx" data-inspect-meta="Quarter 2 · Grade 9 · Slide Presentation · San Francisco NHS · Uploaded by Maria Clara Santos">
-                  <div>
-                    <div style="font-size:0.9rem;font-weight:700;color:var(--text-primary);">Grade 9 Mathematics — Quadratic Functions Slide Deck.pptx</div>
-                    <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">San Francisco NHS · Grade 9 · Presentation</div>
-                  </div>
-                  <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-                </button>
-
-                <button type="button" class="live-preview-item tint-lavender" data-preview-cat="English" style="display:none;" data-inspect-title="Grade 8 English — Afro-Asian Literature Reading Pack.docx" data-inspect-meta="Quarter 2 · Grade 8 · Learning Module · Poblacion Integrated School · Uploaded by Clarissa Gomez">
-                  <div>
-                    <div style="font-size:0.9rem;font-weight:700;color:var(--text-primary);">Grade 8 English — Afro-Asian Literature Reading Pack.docx</div>
-                    <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">Poblacion IS · Grade 8 · Module</div>
-                  </div>
-                  <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-                </button>
               </div>
             </div>
 
             <!-- Right Column: Cross-School Discovery Explanation -->
             <div>
               <span class="eyebrow-pill">CROSS-SCHOOL DISCOVERY</span>
-              <h2 id="welcome-discovery-h2" class="welcome-h2">Share Verified Teaching Materials Across All 12 SF2 Schools</h2>
+              <h2 id="welcome-discovery-h2" class="welcome-h2">Share Verified Teaching Materials Across All 13 SF2 Schools</h2>
               <p class="welcome-sub">
-                Teachers no longer build every worksheet alone. Search peer-reviewed lesson plans, activity sheets, and assessments filtered by DepEd competency code, quarter, and grade level.
+                Teachers no longer build every worksheet alone. Search peer-reviewed lesson plans, activity sheets, and assessments filtered by learning competency, term, and grade level.
               </p>
 
               <div class="checklist-list">
@@ -3178,8 +3484,8 @@
                 <div class="workflow-step-card">
                   <span class="step-number-pill">02</span>
                   <div>
-                    <h3 style="font-size:0.96rem;font-weight:800;margin-bottom:2px;">Upload &amp; Tag by MELC</h3>
-                    <p style="font-size:0.84rem;color:var(--text-secondary);">Attach PDF, DOCX, or PPTX files tagged with Quarter, Grade Level, and MATATAG competency codes.</p>
+                    <h3 style="font-size:0.96rem;font-weight:800;margin-bottom:2px;">Upload &amp; Tag by Competency</h3>
+                    <p style="font-size:0.84rem;color:var(--text-secondary);">Attach PDF, DOCX, PPTX, or XLSX files tagged with Term, Grade Level, and MATATAG learning competencies from the Budget of Work (BOW).</p>
                   </div>
                 </div>
                 <div class="workflow-step-card">
@@ -3378,6 +3684,8 @@
                 <button type="button" class="filter-option" data-filter-val="Programs and Interventions">Programs and Interventions</button>
                 <button type="button" class="filter-option" data-filter-val="Assessment">Assessment</button>
                 <button type="button" class="filter-option" data-filter-val="Reading Materials">Reading Materials</button>
+                <button type="button" class="filter-option" data-filter-val="Instructional Materials">Instructional Materials</button>
+                <button type="button" class="filter-option" data-filter-val="Research">Research</button>
               </div>
             </div>
             <div class="filter-wrap">
@@ -3415,111 +3723,6 @@
 
           <!-- Pastel File Cards -->
           <div id="teacher-card-stack" class="card-stack">
-            <article class="content-card tint-lavender" data-subject="Araling Panlipunan" data-grade="Grade 8" data-filetype="PDF" data-category="Lesson Plan (Contextualized)">
-              <div class="card-icon-tile" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              </div>
-              <div class="card-body">
-                <div class="card-top-row">
-                  <h2 class="card-title">Q2 Araling Panlipunan 8 — Panahon ng Eksplorasyon DLP.pdf</h2>
-                  <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-                </div>
-                <div class="card-tags"><span class="cat-pill cat-lp">Lesson Plan (Contextualized)</span></div>
-                <p class="card-summary">Quarter 2 · Grade 8 · PDF · 2.4 MB</p>
-                <p class="card-desc">Contextualized DLP on the Age of Exploration using Quezon coastal-trade examples; 4A's flow for one 60-minute session.</p>
-                <div class="card-footer">
-                  <span class="card-byline">Uploaded by <strong>Maria Clara Santos</strong></span>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Q2 Araling Panlipunan 8 — Panahon ng Eksplorasyon DLP.pdf" data-inspect-meta="Quarter 2 · Grade 8 · PDF · 2.4 MB · San Francisco NHS" aria-label="Inspect Q2 Araling Panlipunan 8 DLP">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <article class="content-card tint-rose" data-subject="Science" data-grade="Grade 7" data-filetype="DOCX" data-category="Contextualized Learning Materials">
-              <div class="card-icon-tile" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C83E7D" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v6.5L5.5 18a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
-              </div>
-              <div class="card-body">
-                <div class="card-top-row">
-                  <h2 class="card-title">Grade 7 Science — Local Ecosystems Activity Sheet.docx</h2>
-                  <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-                </div>
-                <div class="card-tags"><span class="cat-pill cat-clm">Contextualized Learning Materials</span></div>
-                <p class="card-summary">Quarter 2 · Grade 7 · DOCX · 1.1 MB</p>
-                <p class="card-desc">Field activity sheet where learners observe and classify organisms found in their own barangay's ecosystem.</p>
-                <div class="card-footer">
-                  <span class="card-byline">Uploaded by <strong>Maria Clara Santos</strong></span>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 7 Science — Local Ecosystems Activity Sheet.docx" data-inspect-meta="Quarter 2 · Grade 7 · DOCX · 1.1 MB · San Francisco NHS" aria-label="Inspect Grade 7 Science Activity Sheet">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <article class="content-card tint-blue" data-subject="Mathematics" data-grade="Grade 9" data-filetype="PPTX" data-category="Contextualized Learning Materials">
-              <div class="card-icon-tile" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B71CA" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              </div>
-              <div class="card-body">
-                <div class="card-top-row">
-                  <h2 class="card-title">Grade 9 Mathematics — Quadratic Functions Slide Deck.pptx</h2>
-                  <span class="status-pill status-pending"><span class="status-dot"></span>Pending</span>
-                </div>
-                <div class="card-tags"><span class="cat-pill cat-clm">Contextualized Learning Materials</span></div>
-                <p class="card-summary">Quarter 2 · Grade 9 · PPTX · 5.8 MB</p>
-                <p class="card-desc">Slide deck introducing quadratic functions through graphing, vertex form, and real-life projectile examples.</p>
-                <div class="card-footer">
-                  <span class="card-byline">Uploaded by <strong>Maria Clara Santos</strong></span>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 9 Mathematics — Quadratic Functions Slide Deck.pptx" data-inspect-meta="Quarter 2 · Grade 9 · PPTX · 5.8 MB · Pending School Admin Review" aria-label="Inspect Grade 9 Mathematics Slide Deck">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <article class="content-card tint-lavender" data-subject="English" data-grade="Grade 10" data-filetype="PDF" data-category="Assessment">
-              <div class="card-icon-tile" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              </div>
-              <div class="card-body">
-                <div class="card-top-row">
-                  <h2 class="card-title">Grade 10 English — Argumentative Essay Rubric.pdf</h2>
-                  <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-                </div>
-                <div class="card-tags"><span class="cat-pill cat-as">Assessment</span></div>
-                <p class="card-summary">Quarter 2 · Grade 10 · PDF · 640 KB</p>
-                <p class="card-desc">Analytic rubric scoring claim, evidence, reasoning, and mechanics for Grade 10 argumentative essays.</p>
-                <div class="card-footer">
-                  <span class="card-byline">Uploaded by <strong>Maria Clara Santos</strong></span>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 10 English — Argumentative Essay Rubric.pdf" data-inspect-meta="Quarter 2 · Grade 10 · PDF · 640 KB · San Francisco NHS" aria-label="Inspect Grade 10 English Rubric">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <article class="content-card tint-blue" data-subject="Mathematics" data-grade="Grade 8" data-filetype="XLSX" data-category="Programs and Interventions">
-              <div class="card-icon-tile" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B71CA" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-              </div>
-              <div class="card-body">
-                <div class="card-top-row">
-                  <h2 class="card-title">Grade 8 Mathematics — Numeracy Intervention Progress Tracker.xlsx</h2>
-                  <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-                </div>
-                <div class="card-tags"><span class="cat-pill cat-ip">Programs and Interventions</span></div>
-                <p class="card-summary">Quarter 2 · Grade 8 · XLSX · 320 KB</p>
-                <p class="card-desc">Learner-by-learner tracker for a 10-week numeracy intervention: baseline, weekly checks, and exit scores.</p>
-                <div class="card-footer">
-                  <span class="card-byline">Uploaded by <strong>Maria Clara Santos</strong></span>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 8 Mathematics — Numeracy Intervention Progress Tracker.xlsx" data-inspect-meta="Quarter 2 · Grade 8 · XLSX · 320 KB · San Francisco NHS" aria-label="Inspect Numeracy Intervention Tracker">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </article>
-
             <button type="button" class="add-new-card" data-open-modal="upload">
               <div class="card-icon-tile" aria-hidden="true">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -3545,64 +3748,9 @@
           </div>
 
           <div id="repo-tab-saved" class="card-stack">
-            <article class="content-card tint-lavender" data-category="Lesson Plan (Contextualized)" data-filetype="PDF">
-              <div class="card-icon-tile" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              </div>
-              <div class="card-body">
-                <div class="card-top-row">
-                  <h2 class="card-title">Grade 6 Science — Tropical Weather Patterns DLP.pdf</h2>
-                  <span class="status-pill status-published"><span class="status-dot"></span>Saved</span>
-                </div>
-                <div class="card-tags"><span class="cat-pill cat-lp">Lesson Plan (Contextualized)</span></div>
-                <p class="card-summary">Saved from Aurora Central ES · Uploaded by Ramon Dela Cruz</p>
-                <p class="card-desc">Lesson plan on monsoons and typhoon signals, tied to PAGASA bulletins learners can read at home.</p>
-                <div class="card-footer">
-                  <span class="card-byline">Quarter 2 · Science · 1.9 MB</span>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 6 Science — Tropical Weather Patterns DLP.pdf" data-inspect-meta="Saved from Aurora Central ES · Uploaded by Ramon Dela Cruz" aria-label="Open saved file">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <article class="content-card tint-rose" data-category="Reading Materials" data-filetype="DOCX">
-              <div class="card-icon-tile" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C83E7D" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              </div>
-              <div class="card-body">
-                <div class="card-top-row">
-                  <h2 class="card-title">Grade 8 English — Afro-Asian Literature Reading Pack.docx</h2>
-                  <span class="status-pill status-published"><span class="status-dot"></span>Saved</span>
-                </div>
-                <div class="card-tags"><span class="cat-pill cat-rm">Reading Materials</span></div>
-                <p class="card-summary">Saved from Poblacion Integrated School · Uploaded by Clarissa Gomez</p>
-                <p class="card-desc">Curated stories and poems with guided comprehension questions for independent and remedial reading.</p>
-                <div class="card-footer">
-                  <span class="card-byline">Quarter 2 · English · 2.7 MB</span>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 8 English — Afro-Asian Literature Reading Pack.docx" data-inspect-meta="Saved from Poblacion Integrated School · Uploaded by Clarissa Gomez" aria-label="Open saved file">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </article>
           </div>
 
           <div id="repo-tab-published" class="card-stack" style="display:none;">
-            <article class="content-card tint-blue" data-category="Lesson Plan (Contextualized)" data-filetype="PDF">
-              <div class="card-icon-tile" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B71CA" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              </div>
-              <div class="card-body">
-                <div class="card-top-row">
-                  <h2 class="card-title">Q2 Araling Panlipunan 8 — Panahon ng Eksplorasyon DLP.pdf</h2>
-                  <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-                </div>
-                <div class="card-tags"><span class="cat-pill cat-lp">Lesson Plan (Contextualized)</span></div>
-                <p class="card-summary">Shared across all 12 SF2 schools · 64 district downloads</p>
-                <p class="card-desc">Contextualized DLP on the Age of Exploration using Quezon coastal-trade examples; 4A's flow for one 60-minute session.</p>
-              </div>
-            </article>
           </div>
         </div>
 
@@ -3617,19 +3765,16 @@
               <div class="form-grid-2">
                 <div class="form-field">
                   <label for="set-name">Display Name</label>
-                  <input id="set-name" class="form-input" type="text" value="Maria Clara Santos" />
+                  <input id="set-name" class="form-input" type="text" value="John Mark D. Hernandez" />
                 </div>
                 <div class="form-field">
                   <label for="set-pos">Position / Rank</label>
-                  <input id="set-pos" class="form-input" type="text" value="Teacher III" />
+                  <input id="set-pos" class="form-input" type="text" value="Teacher I" />
                 </div>
               </div>
               <div class="form-field">
                 <label for="set-school">Assigned SF2 School</label>
-                <select id="set-school" class="form-select">
-                  <option>San Francisco National High School</option>
-                  <option>Aurora Central Elementary School</option>
-                  <option>Poblacion Integrated School</option>
+                <select id="set-school" class="form-select" data-school-options data-default-school="butanguiad-nhs">
                 </select>
               </div>
               <div style="display:flex;justify-content:flex-end;margin-top:6px;">
@@ -3642,12 +3787,20 @@
 
       <!-- Right Sidebar: Profile + This Month + Active Users Chart + Contributors -->
       <aside class="right-column" aria-label="Profile and analytics">
-        <div class="widget-card right-span-full">
+        <div class="widget-card right-span-full profile-card-hl hl-teacher">
           <div class="profile-widget">
-            <div class="avatar av-purple">MS</div>
+            <div class="avatar-edit" data-avatar-key="teacher">
+              <button type="button" class="avatar avatar-lg av-purple" data-avatar-btn aria-label="Change profile photo for John Mark D. Hernandez">
+                <span class="avatar-initials">JH</span>
+                <img class="avatar-img" alt="" hidden />
+              </button>
+              <span class="avatar-cam" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+              <input type="file" class="visually-hidden" accept="image/jpeg,image/png,image/webp" data-avatar-input tabindex="-1" aria-hidden="true" />
+            </div>
             <div>
-              <div class="profile-name" id="teacher-profile-name">Maria Clara Santos</div>
-              <div class="profile-role">Teacher III · San Francisco NHS</div>
+              <div class="profile-name" id="teacher-profile-name">John Mark D. Hernandez</div>
+              <div class="profile-role"><span class="profile-position">Teacher I</span><span class="profile-org">Butanguiad National High School</span></div>
+              <button type="button" class="avatar-remove" data-avatar-remove="teacher" hidden>Remove photo</button>
             </div>
           </div>
           <div class="role-switcher-mini" role="group" aria-label="Switch dashboard role">
@@ -3717,32 +3870,7 @@
             <h2 class="widget-title">Active Contributors</h2>
             <button type="button" class="btn-soft-purple" data-open-modal="roster">See all</button>
           </div>
-          <div class="people-list">
-            <div class="person-row">
-              <div class="avatar avatar-sm av-blue">CM</div>
-              <div class="person-info">
-                <div class="person-name">Carlo Mendoza</div>
-                <div class="person-meta">24 files · Science</div>
-              </div>
-              <span class="presence-dot" aria-hidden="true"></span>
-            </div>
-            <div class="person-row">
-              <div class="avatar avatar-sm av-rose">LB</div>
-              <div class="person-info">
-                <div class="person-name">Lorna Bautista</div>
-                <div class="person-meta">19 files · Filipino</div>
-              </div>
-              <span class="presence-dot" aria-hidden="true"></span>
-            </div>
-            <div class="person-row">
-              <div class="avatar avatar-sm av-teal">MR</div>
-              <div class="person-info">
-                <div class="person-name">Miguel Reyes</div>
-                <div class="person-meta">16 files · Mathematics</div>
-              </div>
-              <span class="presence-dot" aria-hidden="true"></span>
-            </div>
-          </div>
+          <div class="people-list" id="active-contributors-list"></div>
         </div>
       </aside>
     </div>
@@ -3788,8 +3916,8 @@
       <main class="main-column">
         <div class="greeting-banner">
           <div>
-            <h1 class="greeting-title">Hello, Principal Reyes!</h1>
-            <p class="greeting-subtitle">Welcome to your school's repository overview for San Francisco NHS.</p>
+            <h1 class="greeting-title">Hello, Sir Acleta!</h1>
+            <p class="greeting-subtitle">Welcome to your school's repository overview for Butanguiad NHS.</p>
           </div>
           <div class="greeting-actions">
             <button type="button" class="btn-secondary" data-target="screen-repo-mgmt">Manage School Repo</button>
@@ -3798,85 +3926,25 @@
         </div>
 
         <h2 class="section-title">School Repository Submissions</h2>
-        <div class="card-stack">
-          <article class="content-card tint-lavender" data-category="Contextualized Learning Materials" data-filetype="PDF">
-            <div class="card-icon-tile" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            </div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <h3 class="card-title">Grade 8 Filipino — Balagtasan Learning Module.pdf</h3>
-                <span class="status-pill status-pending"><span class="status-dot"></span>Pending</span>
-              </div>
-                <div class="card-tags"><span class="cat-pill cat-clm">Contextualized Learning Materials</span></div>
-              <p class="card-summary">Quarter 2 · Grade 8 · PDF · 3.2 MB</p>
-                <p class="card-desc">Self-paced module on the balagtasan form, with model verses and a short performance task.</p>
-              <div class="card-footer">
-                <span class="card-byline">Uploaded by <strong>Lorna Bautista</strong></span>
-                <div class="card-actions">
-                  <button type="button" class="btn-soft-purple" data-approve-btn>Approve &amp; Publish</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 8 Filipino — Balagtasan Learning Module.pdf" data-inspect-meta="Quarter 2 · Grade 8 · Uploaded by Lorna Bautista" aria-label="Review file">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-card tint-rose" data-category="Contextualized Learning Materials" data-filetype="DOCX">
-            <div class="card-icon-tile" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C83E7D" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v6.5L5.5 18a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
-            </div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <h3 class="card-title">Grade 10 Science — Electromagnetic Spectrum Lab Guide.docx</h3>
-                <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-              </div>
-                <div class="card-tags"><span class="cat-pill cat-clm">Contextualized Learning Materials</span></div>
-              <p class="card-summary">Quarter 2 · Grade 10 · Lab Activity · DOCX · 1.8 MB</p>
-                <p class="card-desc">Low-cost lab guide exploring the EM spectrum using materials available in most schools.</p>
-              <div class="card-footer">
-                <span class="card-byline">Uploaded by <strong>Carlo Mendoza</strong></span>
-                <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 10 Science — Electromagnetic Spectrum Lab Guide.docx" data-inspect-meta="Quarter 2 · Grade 10 · Lab Activity · Uploaded by Carlo Mendoza" aria-label="Inspect file">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-card tint-blue" data-category="Assessment" data-filetype="PDF">
-            <div class="card-icon-tile" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B71CA" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            </div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <h3 class="card-title">Grade 7 Mathematics — Quarterly Summative Exam.pdf</h3>
-                <span class="status-pill status-pending"><span class="status-dot"></span>Pending</span>
-              </div>
-                <div class="card-tags"><span class="cat-pill cat-as">Assessment</span></div>
-              <p class="card-summary">Quarter 2 · Grade 7 · PDF · 920 KB</p>
-                <p class="card-desc">TOS-aligned summative test with answer key covering Quarter 2 competencies.</p>
-              <div class="card-footer">
-                <span class="card-byline">Uploaded by <strong>Miguel Reyes</strong></span>
-                <div class="card-actions">
-                  <button type="button" class="btn-soft-purple" data-approve-btn>Approve &amp; Publish</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 7 Mathematics — Quarterly Summative Exam.pdf" data-inspect-meta="Quarter 2 · Grade 7 · Uploaded by Miguel Reyes" aria-label="Review file">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
+        <div class="card-stack" id="school-admin-files">
         </div>
       </main>
 
       <aside class="right-column" aria-label="School Admin analytics">
-        <div class="widget-card right-span-full">
+        <div class="widget-card right-span-full profile-card-hl hl-school">
           <div class="profile-widget">
-            <div class="avatar av-rose">ER</div>
+            <div class="avatar-edit" data-avatar-key="school-admin">
+              <button type="button" class="avatar avatar-lg av-rose" data-avatar-btn aria-label="Change profile photo for Christian O. Acleta">
+                <span class="avatar-initials">CA</span>
+                <img class="avatar-img" alt="" hidden />
+              </button>
+              <span class="avatar-cam" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+              <input type="file" class="visually-hidden" accept="image/jpeg,image/png,image/webp" data-avatar-input tabindex="-1" aria-hidden="true" />
+            </div>
             <div>
-              <div class="profile-name">Elena M. Reyes</div>
-              <div class="profile-role">School Admin · San Francisco NHS</div>
+              <div class="profile-name">Christian O. Acleta</div>
+              <div class="profile-role"><span class="profile-position">School Principal I</span><span class="profile-org">Butanguiad National High School</span></div>
+              <button type="button" class="avatar-remove" data-avatar-remove="school-admin" hidden>Remove photo</button>
             </div>
           </div>
           <div class="role-switcher-mini" role="group" aria-label="Switch dashboard role">
@@ -3937,10 +4005,7 @@
             <h2 class="widget-title">School Faculty</h2>
             <button type="button" class="btn-soft-purple" data-target="screen-repo-mgmt">Roster</button>
           </div>
-          <div class="people-list">
-            <div class="person-row"><div class="avatar avatar-sm av-purple">MS</div><div class="person-info"><div class="person-name">Maria Clara Santos</div><div class="person-meta">18 files · Teacher III</div></div><span class="presence-dot"></span></div>
-            <div class="person-row"><div class="avatar avatar-sm av-blue">CM</div><div class="person-info"><div class="person-name">Carlo Mendoza</div><div class="person-meta">24 files · Master Teacher I</div></div><span class="presence-dot"></span></div>
-          </div>
+          <div class="people-list" id="school-faculty-list"></div>
         </div>
       </aside>
     </div>
@@ -3986,90 +4051,20 @@
       <main class="main-column">
         <div class="greeting-banner">
           <div>
-            <h1 class="greeting-title">Hello, Dr. Villanueva!</h1>
+            <h1 class="greeting-title">Hello, Sir Florante!</h1>
             <p class="greeting-subtitle">Welcome to the SF2 District Repository.</p>
           </div>
           <div class="greeting-actions">
             <label for="district-school-select" class="filter-label">Select School:</label>
-            <select id="district-school-select" class="select-pill">
-              <option value="all">All SF2 Schools</option>
-              <option value="San Francisco NHS">San Francisco NHS</option>
-              <option value="Aurora Central ES">Aurora Central ES</option>
-              <option value="Poblacion IS">Poblacion Integrated School</option>
-              <option value="Cawayan NHS">Cawayan NHS</option>
-            </select>
+            <select id="district-school-select" class="select-pill" data-school-options data-short-names>
+                  <option value="all">All SF2 Schools (13)</option>
+                </select>
           </div>
         </div>
 
         <h2 class="section-title">District School Repositories</h2>
         <div class="card-stack" id="district-schools-list">
-          <article class="content-card tint-lavender" data-school="San Francisco NHS">
-            <div class="card-icon-tile" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-            </div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <h3 class="card-title">San Francisco National High School</h3>
-                <span class="status-pill status-published"><span class="status-dot"></span>Active</span>
-              </div>
-              <p class="card-summary">142 files · 38 active teachers · Updated today</p>
-              <div class="card-footer">
-                <span class="card-byline">Managed by <strong>Principal Elena M. Reyes</strong></span>
-                <button type="button" class="btn-soft-purple" data-target="screen-repo-mgmt">View Repository</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-card tint-rose" data-school="Aurora Central ES">
-            <div class="card-icon-tile" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C83E7D" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-            </div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <h3 class="card-title">Aurora Central Elementary School</h3>
-                <span class="status-pill status-published"><span class="status-dot"></span>Active</span>
-              </div>
-              <p class="card-summary">118 files · 29 active teachers · Updated yesterday</p>
-              <div class="card-footer">
-                <span class="card-byline">Managed by <strong>Principal Marco D. Aquino</strong></span>
-                <button type="button" class="btn-soft-purple" data-target="screen-repo-mgmt">View Repository</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-card tint-blue" data-school="Poblacion IS">
-            <div class="card-icon-tile" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B71CA" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-            </div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <h3 class="card-title">Poblacion Integrated School</h3>
-                <span class="status-pill status-published"><span class="status-dot"></span>Active</span>
-              </div>
-              <p class="card-summary">94 files · 22 active teachers · Updated 2 days ago</p>
-              <div class="card-footer">
-                <span class="card-byline">Managed by <strong>Principal Teresa L. Cruz</strong></span>
-                <button type="button" class="btn-soft-purple" data-target="screen-repo-mgmt">View Repository</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-card tint-lavender" data-school="Cawayan NHS">
-            <div class="card-icon-tile" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-            </div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <h3 class="card-title">Cawayan National High School</h3>
-                <span class="status-pill status-pending"><span class="status-dot"></span>Setup Pending</span>
-              </div>
-              <p class="card-summary">63 files · 17 active teachers · Updated 3 days ago</p>
-              <div class="card-footer">
-                <span class="card-byline">Managed by <strong>Principal Danilo S. Ramos</strong></span>
-                <button type="button" class="btn-soft-purple" data-target="screen-repo-mgmt">View Repository</button>
-              </div>
-            </div>
-          </article>
+          <!-- School cards are rendered from SILID_SCHOOLS (see script) -->
 
           <button type="button" class="add-new-card" data-target="screen-repo-mgmt">
             <div class="card-icon-tile" aria-hidden="true">
@@ -4084,12 +4079,20 @@
       </main>
 
       <aside class="right-column" aria-label="District analytics">
-        <div class="widget-card right-span-full">
+        <div class="widget-card right-span-full profile-card-hl hl-district">
           <div class="profile-widget">
-            <div class="avatar av-blue">RV</div>
+            <div class="avatar-edit" data-avatar-key="district">
+              <button type="button" class="avatar avatar-lg av-blue" data-avatar-btn aria-label="Change profile photo for Roniel M. Florante">
+                <span class="avatar-initials">RF</span>
+                <img class="avatar-img" alt="" hidden />
+              </button>
+              <span class="avatar-cam" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+              <input type="file" class="visually-hidden" accept="image/jpeg,image/png,image/webp" data-avatar-input tabindex="-1" aria-hidden="true" />
+            </div>
             <div>
-              <div class="profile-name">Dr. Roberto Villanueva</div>
-              <div class="profile-role">District Supervisor · SF2 District</div>
+              <div class="profile-name">Roniel M. Florante</div>
+              <div class="profile-role"><span class="profile-position">District Supervisor</span><span class="profile-org">San Francisco District II</span></div>
+              <button type="button" class="avatar-remove" data-avatar-remove="district" hidden>Remove photo</button>
             </div>
           </div>
           <div class="role-switcher-mini" role="group" aria-label="Switch dashboard role">
@@ -4150,8 +4153,8 @@
             <h2 class="widget-title">School Administrators</h2>
           </div>
           <div class="people-list">
-            <div class="person-row"><div class="avatar avatar-sm av-rose">ER</div><div class="person-info"><div class="person-name">Elena M. Reyes</div><div class="person-meta">San Francisco NHS · 142 files</div></div><span class="presence-dot"></span></div>
-            <div class="person-row"><div class="avatar avatar-sm av-teal">MA</div><div class="person-info"><div class="person-name">Marco D. Aquino</div><div class="person-meta">Aurora Central ES · 118 files</div></div><span class="presence-dot"></span></div>
+            <div class="person-row"><div class="avatar avatar-sm av-rose">CA</div><div class="person-info"><div class="person-name">Christian O. Acleta</div><div class="person-meta">Butanguiad NHS · 142 files</div></div><span class="presence-dot"></span></div>
+            <div class="person-row"><div class="avatar avatar-sm av-teal">AV</div><div class="person-info"><div class="person-name">Aden E. Velan</div><div class="person-meta">Aurora Central Annex I ES · 118 files</div></div><span class="presence-dot"></span></div>
           </div>
         </div>
       </aside>
@@ -4199,12 +4202,12 @@
 
         <div class="search-bar-wrap" role="search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input id="district-search-input" type="search" class="search-input" placeholder="Search lesson plans, MELCs, modules, or teachers across SF2..." aria-label="Search SF2 repository" />
+          <input id="district-search-input" type="search" class="search-input" placeholder="Search lesson plans, competencies, modules, or teachers across SF2..." aria-label="Search SF2 repository" />
           <button type="button" id="district-search-btn" class="btn-primary">Search</button>
         </div>
 
         <div class="results-toolbar">
-          <p id="search-result-count" class="result-count">Showing 4 resources across 12 SF2 schools</p>
+          <p id="search-result-count" class="result-count">Showing 4 resources across 13 SF2 schools</p>
           <div class="view-toggle" role="group" aria-label="Switch result layout">
             <button type="button" class="view-toggle-btn is-active" id="view-toggle-cards" aria-pressed="true" aria-label="Card view">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -4216,105 +4219,6 @@
         </div>
 
         <div id="search-results-stack" class="card-stack">
-          <article class="content-card tint-lavender" data-search-text="grade 6 science tropical weather patterns dlp ramon dela cruz aurora central es" data-category="Lesson Plan (Contextualized)" data-filetype="PDF">
-            <div class="card-icon-tile" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            </div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <h2 class="card-title">Grade 6 Science — Tropical Weather Patterns DLP.pdf</h2>
-                <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-              </div>
-                <div class="card-tags"><span class="cat-pill cat-lp">Lesson Plan (Contextualized)</span></div>
-              <p class="card-summary">Quarter 2 · Grade 6 · PDF · 1.9 MB</p>
-                <p class="card-desc">Lesson plan on monsoons and typhoon signals, tied to PAGASA bulletins learners can read at home.</p>
-              <div class="card-footer">
-                <span class="card-byline">Uploaded by <strong>Ramon Dela Cruz</strong> · Aurora Central ES</span>
-                <div class="card-actions">
-                  <button type="button" class="btn-soft-purple" data-save-repo>+ Add to My Repository</button>
-                  <button type="button" class="btn-ghost-download" data-download-trigger aria-label="Download file">Download</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 6 Science — Tropical Weather Patterns DLP.pdf" data-inspect-meta="Quarter 2 · Grade 6 · Aurora Central ES" aria-label="View resource">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-card tint-rose" data-search-text="grade 8 english afro-asian literature reading pack clarissa gomez poblacion integrated school" data-category="Reading Materials" data-filetype="DOCX">
-            <div class="card-icon-tile" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C83E7D" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            </div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <h2 class="card-title">Grade 8 English — Afro-Asian Literature Reading Pack.docx</h2>
-                <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-              </div>
-                <div class="card-tags"><span class="cat-pill cat-rm">Reading Materials</span></div>
-              <p class="card-summary">Quarter 2 · Grade 8 · Module · DOCX · 2.7 MB</p>
-                <p class="card-desc">Curated stories and poems with guided comprehension questions for independent and remedial reading.</p>
-              <div class="card-footer">
-                <span class="card-byline">Uploaded by <strong>Clarissa Gomez</strong> · Poblacion Integrated School</span>
-                <div class="card-actions">
-                  <button type="button" class="btn-soft-purple" data-save-repo>+ Add to My Repository</button>
-                  <button type="button" class="btn-ghost-download" data-download-trigger aria-label="Download file">Download</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 8 English — Afro-Asian Literature Reading Pack.docx" data-inspect-meta="Quarter 2 · Grade 8 · Module · Poblacion Integrated School" aria-label="View resource">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-card tint-blue" data-search-text="grade 10 araling panlipunan globalisasyon interactive slides joel navarro cawayan nhs" data-category="Contextualized Learning Materials" data-filetype="PPTX">
-            <div class="card-icon-tile" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B71CA" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <h2 class="card-title">Grade 10 Araling Panlipunan — Globalisasyon Interactive Slides.pptx</h2>
-                <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-              </div>
-                <div class="card-tags"><span class="cat-pill cat-clm">Contextualized Learning Materials</span></div>
-              <p class="card-summary">Quarter 2 · Grade 10 · PPTX · 4.5 MB</p>
-                <p class="card-desc">Discussion slides on globalization's effect on local livelihoods, with think-pair-share prompts.</p>
-              <div class="card-footer">
-                <span class="card-byline">Uploaded by <strong>Joel Navarro</strong> · Cawayan NHS</span>
-                <div class="card-actions">
-                  <button type="button" class="btn-soft-purple" data-save-repo>+ Add to My Repository</button>
-                  <button type="button" class="btn-ghost-download" data-download-trigger aria-label="Download file">Download</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 10 Araling Panlipunan — Globalisasyon Interactive Slides.pptx" data-inspect-meta="Quarter 2 · Grade 10 · Cawayan NHS" aria-label="View resource">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-card tint-lavender" data-search-text="grade 7 mapeh philippine folk music listening worksheet marisol tan san francisco nhs" data-category="Contextualized Learning Materials" data-filetype="PDF">
-            <div class="card-icon-tile" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            </div>
-            <div class="card-body">
-              <div class="card-top-row">
-                <h2 class="card-title">Grade 7 MAPEH — Philippine Folk Music Listening Worksheet.pdf</h2>
-                <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-              </div>
-                <div class="card-tags"><span class="cat-pill cat-clm">Contextualized Learning Materials</span></div>
-              <p class="card-summary">Quarter 2 · Grade 7 · PDF · 1.2 MB</p>
-                <p class="card-desc">Listening worksheet pairing regional folk songs with questions on rhythm, melody, and cultural context.</p>
-              <div class="card-footer">
-                <span class="card-byline">Uploaded by <strong>Marisol Tan</strong> · San Francisco NHS</span>
-                <div class="card-actions">
-                  <button type="button" class="btn-soft-purple" data-save-repo>+ Add to My Repository</button>
-                  <button type="button" class="btn-ghost-download" data-download-trigger aria-label="Download file">Download</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 7 MAPEH — Philippine Folk Music Listening Worksheet.pdf" data-inspect-meta="Quarter 2 · Grade 7 · San Francisco NHS" aria-label="View resource">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
         </div>
 
         <!-- Table view: same mock results as the card stack above, denser layout.
@@ -4331,58 +4235,6 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><span class="dt-filename">Grade 6 Science — Tropical Weather Patterns DLP.pdf</span><span class="dt-meta">PDF · 1.9 MB</span></td>
-                <td>Science · Grade 6</td>
-                <td>Ramon Dela Cruz<br><span class="dt-meta">Aurora Central ES</span></td>
-                <td><span class="status-pill status-published"><span class="status-dot"></span>Published</span></td>
-                <td class="dt-actions">
-                  <button type="button" class="btn-soft-purple" data-save-repo>+ Add</button>
-                  <button type="button" class="btn-ghost-download" data-download-trigger>Download</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 6 Science — Tropical Weather Patterns DLP.pdf" data-inspect-meta="Quarter 2 · Grade 6 · Lesson Plan · Aurora Central ES" aria-label="View resource">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </td>
-              </tr>
-              <tr>
-                <td><span class="dt-filename">Grade 8 English — Afro-Asian Literature Reading Pack.docx</span><span class="dt-meta">DOCX · 2.7 MB</span></td>
-                <td>English · Grade 8</td>
-                <td>Clarissa Gomez<br><span class="dt-meta">Poblacion Integrated School</span></td>
-                <td><span class="status-pill status-published"><span class="status-dot"></span>Published</span></td>
-                <td class="dt-actions">
-                  <button type="button" class="btn-soft-purple" data-save-repo>+ Add</button>
-                  <button type="button" class="btn-ghost-download" data-download-trigger>Download</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 8 English — Afro-Asian Literature Reading Pack.docx" data-inspect-meta="Quarter 2 · Grade 8 · Module · Poblacion Integrated School" aria-label="View resource">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </td>
-              </tr>
-              <tr>
-                <td><span class="dt-filename">Grade 10 Araling Panlipunan — Globalisasyon Interactive Slides.pptx</span><span class="dt-meta">PPTX · 4.5 MB</span></td>
-                <td>Araling Panlipunan · Grade 10</td>
-                <td>Joel Navarro<br><span class="dt-meta">Cawayan NHS</span></td>
-                <td><span class="status-pill status-published"><span class="status-dot"></span>Published</span></td>
-                <td class="dt-actions">
-                  <button type="button" class="btn-soft-purple" data-save-repo>+ Add</button>
-                  <button type="button" class="btn-ghost-download" data-download-trigger>Download</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 10 Araling Panlipunan — Globalisasyon Interactive Slides.pptx" data-inspect-meta="Quarter 2 · Grade 10 · Presentation · Cawayan NHS" aria-label="View resource">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </td>
-              </tr>
-              <tr>
-                <td><span class="dt-filename">Grade 7 MAPEH — Philippine Folk Music Listening Worksheet.pdf</span><span class="dt-meta">PDF · 1.2 MB</span></td>
-                <td>MAPEH · Grade 7</td>
-                <td>Marisol Tan<br><span class="dt-meta">San Francisco NHS</span></td>
-                <td><span class="status-pill status-published"><span class="status-dot"></span>Published</span></td>
-                <td class="dt-actions">
-                  <button type="button" class="btn-soft-purple" data-save-repo>+ Add</button>
-                  <button type="button" class="btn-ghost-download" data-download-trigger>Download</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 7 MAPEH — Philippine Folk Music Listening Worksheet.pdf" data-inspect-meta="Quarter 2 · Grade 7 · Worksheet · San Francisco NHS" aria-label="View resource">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </td>
-              </tr>
             </tbody>
           </table>
         </div>
@@ -4443,11 +4295,11 @@
           <form id="signup-form" class="auth-form">
             <div class="form-field">
               <label for="su-name">Full Name</label>
-              <input id="su-name" class="form-input" type="text" placeholder="e.g., Maria Clara Santos" required />
+              <input id="su-name" class="form-input" type="text" placeholder="e.g., Juan Dela Cruz" required />
             </div>
             <div class="form-field">
               <label for="su-email">DepEd Email</label>
-              <input id="su-email" class="form-input" type="email" placeholder="mariaclara.santos@deped.gov.ph" required />
+              <input id="su-email" class="form-input" type="email" placeholder="juan.delacruz@deped.gov.ph" required />
             </div>
             <div class="form-grid-2">
               <div class="form-field">
@@ -4460,11 +4312,8 @@
               </div>
               <div class="form-field">
                 <label for="su-school">School</label>
-                <select id="su-school" class="form-select">
-                  <option>San Francisco NHS</option>
-                  <option>Aurora Central ES</option>
-                  <option>Poblacion Integrated School</option>
-                  <option>Cawayan NHS</option>
+                <select id="su-school" class="form-select" required data-school-options>
+                  <option value="" disabled selected>Choose your school</option>
                 </select>
               </div>
             </div>
@@ -4494,7 +4343,7 @@
           <div class="auth-header">
             <div class="brand-mark" style="margin:0 auto 14px;" aria-hidden="true"><svg><use href="#silid-book-logo"></use></svg></div>
             <h1 id="login-heading" class="auth-title">Teacher Login</h1>
-            <p id="login-subtitle" class="auth-subtitle">Sign in to San Francisco NHS · Teacher Portal</p>
+            <p id="login-subtitle" class="auth-subtitle">Sign in to Butanguiad NHS · Teacher Portal</p>
           </div>
 
           <div class="auth-role-tabs" role="tablist" aria-label="Select login portal role">
@@ -4506,7 +4355,7 @@
           <form id="login-form" class="auth-form">
             <div class="form-field">
               <label for="li-email">DepEd Email</label>
-              <input id="li-email" class="form-input" type="email" value="mariaclara.santos@deped.gov.ph" required />
+              <input id="li-email" class="form-input" type="email" value="johnmark.hernandez001@deped.gov.ph" required />
             </div>
             <div class="form-field">
               <label for="li-pass">Password</label>
@@ -4540,53 +4389,31 @@
 
         <div class="mgmt-panel">
           <h2 class="section-title" style="margin-bottom:4px;">School Details</h2>
-          <p class="greeting-subtitle">Update the official display name of this SF2 school repository.</p>
-          <div class="inline-edit-row">
-            <label for="mgmt-school-input" class="sr-only">School Name</label>
-            <input id="mgmt-school-input" class="form-input" type="text" value="San Francisco National High School" />
-            <button type="button" id="mgmt-save-school" class="btn-primary">Save Changes</button>
+          <p class="greeting-subtitle">Choose an SF2 school to view its repository files and teacher roster.</p>
+          <div class="mgmt-school-switch">
+            <label for="mgmt-school-select" class="sr-only">School repository</label>
+            <select id="mgmt-school-select" class="form-select" data-school-options data-default-school="butanguiad-nhs"></select>
+            <div class="mgmt-school-nav" role="group" aria-label="Move between schools">
+              <button type="button" class="mgmt-tool-btn" id="mgmt-prev-school" aria-label="Previous school"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button type="button" class="mgmt-tool-btn" id="mgmt-next-school" aria-label="Next school"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
           </div>
+          <p id="mgmt-school-meta" class="mgmt-school-meta" aria-live="polite"></p>
         </div>
 
         <div class="mgmt-grid">
           <div class="mgmt-panel">
             <h2 class="section-title">School Files</h2>
-            <div class="card-stack" style="margin-bottom:0;gap:12px;">
-              <div class="mgmt-file-row tint-lavender">
-                <div>
-                  <div class="card-title" style="font-size:0.9rem;">Q2 Araling Panlipunan 8 — Panahon ng Eksplorasyon DLP.pdf</div>
-                  <div class="person-meta">Uploaded by Maria Clara Santos · 2.4 MB</div>
-                </div>
-                <div class="card-actions">
-                  <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
-                  <button type="button" class="btn-soft-rose" data-takedown-btn>Take Down</button>
-                </div>
-              </div>
-              <div class="mgmt-file-row tint-rose">
-                <div>
-                  <div class="card-title" style="font-size:0.9rem;">Grade 8 Filipino — Balagtasan Learning Module.pdf</div>
-                  <div class="person-meta">Uploaded by Lorna Bautista · 3.2 MB</div>
-                </div>
-                <div class="card-actions">
-                  <span class="status-pill status-pending"><span class="status-dot"></span>Pending</span>
-                  <button type="button" class="btn-soft-purple" data-approve-btn>Approve</button>
-                </div>
-              </div>
+            <p class="mgmt-empty" id="mgmt-files-empty" hidden>No files uploaded for this school yet. Teachers' uploads will appear here.</p>
+            <div class="card-stack" id="mgmt-files-list" style="margin-bottom:0;gap:12px;">
             </div>
           </div>
 
           <div class="mgmt-panel">
             <h2 class="section-title">Teacher Roster</h2>
-            <div class="roster-row">
-              <div class="avatar avatar-sm av-purple">MS</div>
-              <div class="person-info"><div class="person-name">Maria Clara Santos</div><div class="person-meta">Teacher III · 18 uploads</div></div>
-              <span class="status-pill status-published"><span class="status-dot"></span>Active</span>
-            </div>
-            <div class="roster-row">
-              <div class="avatar avatar-sm av-blue">CM</div>
-              <div class="person-info"><div class="person-name">Carlo Mendoza</div><div class="person-meta">Master Teacher I · 24 uploads</div></div>
-              <span class="status-pill status-published"><span class="status-dot"></span>Active</span>
-            </div>
+            <p class="mgmt-empty" id="mgmt-roster-empty" hidden>No teachers have signed up for this school yet.</p>
+            <p class="roster-count" id="mgmt-roster-count"></p>
+            <div id="mgmt-roster-list" class="roster-scroll"></div>
           </div>
         </div>
       </div>
@@ -4645,7 +4472,7 @@
         </div>
         <div class="form-field">
           <label for="up-filename">Resource Title</label>
-          <input id="up-filename" class="form-input" type="text" maxlength="120" placeholder="e.g., Q2 Grade 8 Science — Volcanoes &amp; Earthquakes DLP" required />
+          <input id="up-filename" class="form-input" type="text" maxlength="120" placeholder="e.g., Term 2 Grade 8 Science — Volcanoes &amp; Earthquakes DLP" required />
           <p id="up-title-error" class="field-error" role="alert"></p>
         </div>
         <div class="form-field">
@@ -4662,6 +4489,8 @@
               <option value="Programs and Interventions">Programs and Interventions</option>
               <option value="Assessment">Assessment</option>
               <option value="Reading Materials">Reading Materials</option>
+              <option value="Instructional Materials">Instructional Materials</option>
+              <option value="Research">Research</option>
             </select>
           </div>
           <div class="form-field">
@@ -4749,7 +4578,7 @@
             <div class="xlsx-stat-tile"><div class="stat-big">8</div><div class="stat-label">Columns</div></div>
           </div>
           <table class="xlsx-mini-table">
-            <thead><tr><th>Student No.</th><th>Subject</th><th>Q2 Grade</th></tr></thead>
+            <thead><tr><th>Student No.</th><th>Subject</th><th>Term 2 Grade</th></tr></thead>
             <tbody>
               <tr><td>2026-0114</td><td>Science</td><td>88</td></tr>
               <tr><td>2026-0115</td><td>Science</td><td>91</td></tr>
@@ -4770,13 +4599,11 @@
   <div id="roster-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="roster-modal-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="roster-modal-title" class="modal-title">SF2 Active Contributors</h2>
+        <h2 id="roster-modal-title" class="modal-title">BNHS Active Contributors</h2>
         <button type="button" class="modal-close" data-close-modal aria-label="Close contributors">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="roster-row"><div class="avatar avatar-sm av-blue">CM</div><div class="person-info"><div class="person-name">Carlo Mendoza</div><div class="person-meta">24 files · Science · San Francisco NHS</div></div></div>
-        <div class="roster-row"><div class="avatar avatar-sm av-rose">LB</div><div class="person-info"><div class="person-name">Lorna Bautista</div><div class="person-meta">19 files · Filipino · San Francisco NHS</div></div></div>
-        <div class="roster-row"><div class="avatar avatar-sm av-teal">MR</div><div class="person-info"><div class="person-name">Miguel Reyes</div><div class="person-meta">16 files · Mathematics · Aurora Central ES</div></div></div>
+        <div id="roster-modal-list"></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-primary" data-close-modal>Done</button>
@@ -4793,7 +4620,7 @@
       <form id="announce-form" class="modal-body">
         <div class="form-field">
           <label for="ann-title">Announcement Headline</label>
-          <input id="ann-title" class="form-input" type="text" placeholder="e.g., Quarter 2 LAC Session & Module Submission Reminder" required />
+          <input id="ann-title" class="form-input" type="text" placeholder="e.g., Term 2 LAC Session & Module Submission Reminder" required />
         </div>
         <div class="modal-footer" style="padding:14px 0 0;border:none;">
           <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
@@ -4810,25 +4637,423 @@
        ======================================================================== -->
   <script>
     (function () {
+      /* ======================================================================
+         SAMPLE FILES — one dataset, every section reads from it, so each file
+         carries the same details everywhere (title, category, subject, grade,
+         term, type, size, uploader, school, description, status).
+         Replaced by the API (GET /api/schools/:id/files) in Sprint 1b.
+         ====================================================================== */
+      const SILID_SCHOOL_NAMES = {
+        'butanguiad-nhs': 'Butanguiad National High School', 'pagsangahan-nhs': 'Pagsangahan National High School',
+        'pugon-nhs': 'Pugon National High School', 'tumbaga-nhs': 'Tumbaga National High School',
+        'lden-nhs': 'Lualhati D. Edaño National High School', 'aurora-central-annex-es': 'Aurora Central Annex I Elementary School',
+        'pantay-es': 'Pantay Elementary School', 'cumbahan-es': 'Cumbahan Elementary School',
+        'pugon-es': 'Pugon Elementary School', 'djv-es': 'Don Juan Vercelos Elementary School'
+      };
+      const SILID_FILES = [
+        { id: 'r01', title: 'TERM 1 AP8-WK1-Lesson Plan.docx', category: 'Lesson Plan (Contextualized)', subject: 'Araling Panlipunan', grade: 'Grade 8', term: 1, type: 'DOCX', size: '8.5 MB', owner: 'John Mark D. Hernandez', school: 'butanguiad-nhs', uploaded: 'Jun 13, 2026', downloads: 0, status: 'published',
+          src: 'assets/sample-files/TERM%201%20AP8-WK1-Lesson%20Plan.docx', preview: 'assets/sample-files/previews/TERM%201%20AP8-WK1-Lesson%20Plan.pdf', desc: 'Four-session ILAW lesson plan on how people\'s interaction with their environment gave rise to the first civilizations.' },
+        { id: 'r02', title: 'AP9 - WEEK3 -ILAW Lesson Plan - AP9 - DRAFT.docx', category: 'Lesson Plan (Contextualized)', subject: 'Araling Panlipunan', grade: 'Grade 9', term: 1, type: 'DOCX', size: '2.9 MB', owner: 'John Mark D. Hernandez', school: 'butanguiad-nhs', uploaded: 'Aug 6, 2026', downloads: 0, status: 'published',
+          src: 'assets/sample-files/AP9%20-%20WEEK3%20-ILAW%20Lesson%20Plan%20-%20AP9%20-%20DRAFT.docx', preview: 'assets/sample-files/previews/AP9%20-%20WEEK3%20-ILAW%20Lesson%20Plan%20-%20AP9%20-%20DRAFT.pdf', desc: 'Four-session ILAW lesson plan (draft) on needs versus wants and Maslow\'s hierarchy, for Ekonomiks.' },
+        { id: 'r03', title: 'Lesson Plan - Science 9.docx', category: 'Lesson Plan (Contextualized)', subject: 'Science', grade: 'Grade 9', term: 1, type: 'DOCX', size: '3.8 MB', owner: 'John Mark D. Hernandez', school: 'butanguiad-nhs', uploaded: 'Jun 22, 2026', downloads: 0, status: 'published',
+          src: 'assets/sample-files/Lesson%20Plan%20-%20Science%209.docx', preview: 'assets/sample-files/previews/Lesson%20Plan%20-%20Science%209.pdf', desc: 'Eight-session ILAW lesson plan on Newton\'s laws of motion, using force and energy in the local coastal and fishing community.' },
+        { id: 'r04', title: '2. SCIENCE-10-WK3-5-Lesson Plan.docx', category: 'Lesson Plan (Contextualized)', subject: 'Science', grade: 'Grade 10', term: 1, type: 'DOCX', size: '8.4 MB', owner: 'John Mark D. Hernandez', school: 'butanguiad-nhs', uploaded: 'Jun 14, 2026', downloads: 0, status: 'published',
+          src: 'assets/sample-files/2.%20SCIENCE-10-WK3-5-Lesson%20Plan.docx', preview: 'assets/sample-files/previews/2.%20SCIENCE-10-WK3-5-Lesson%20Plan.pdf', desc: 'Eight-session ILAW lesson plan on chemical reactions, using local indicators from coastal plant and marine resources.' },
+        { id: 'r05', title: 'TERM1-EXAMINATION. AP8.docx', category: 'Assessment', subject: 'Araling Panlipunan', grade: 'Grade 8', term: 1, type: 'DOCX', size: '97 KB', owner: 'John Mark D. Hernandez', school: 'butanguiad-nhs', uploaded: 'Aug 26, 2026', downloads: 0, status: 'published', restricted: true,
+          desc: 'Term 1 (1st trimester) examination questionnaire for Araling Panlipunan 8, starting with 28 multiple-choice items.' },
+        { id: 'r06', title: 'TERM1-EXAMINATION. AP9.docx', category: 'Assessment', subject: 'Araling Panlipunan', grade: 'Grade 9', term: 1, type: 'DOCX', size: '97 KB', owner: 'John Mark D. Hernandez', school: 'butanguiad-nhs', uploaded: 'Aug 27, 2026', downloads: 0, status: 'published', restricted: true,
+          desc: 'Term 1 (1st trimester) examination questionnaire for Araling Panlipunan 9 (Ekonomiks), starting with 28 multiple-choice items.' },
+        { id: 'r07', title: 'Unpacked Competencies_ AP 8 (Term 1).docx', category: 'Instructional Materials', subject: 'Araling Panlipunan', grade: 'Grade 8', term: 1, type: 'DOCX', size: '3.8 MB', owner: 'John Mark D. Hernandez', school: 'butanguiad-nhs', uploaded: 'Nov 30, 2026', downloads: 0, status: 'published',
+          src: 'assets/sample-files/Unpacked%20Competencies_%20AP%208%20%28Term%201%29.docx', preview: 'assets/sample-files/previews/Unpacked%20Competencies_%20AP%208%20%28Term%201%29.pdf', desc: 'Competency matrix unpacking AP 8 Term 1: geography, ancient civilizations, and the Age of Exploration, with content and performance standards.' },
+        { id: 'r08', title: 'Unpacked Competencies_ AP 9 (Term 2).docx', category: 'Instructional Materials', subject: 'Araling Panlipunan', grade: 'Grade 9', term: 2, type: 'DOCX', size: '3.1 MB', owner: 'John Mark D. Hernandez', school: 'butanguiad-nhs', uploaded: 'Oct 26, 2026', downloads: 0, status: 'published',
+          src: 'assets/sample-files/Unpacked%20Competencies_%20AP%209%20%28Term%202%29.docx', preview: 'assets/sample-files/previews/Unpacked%20Competencies_%20AP%209%20%28Term%202%29.pdf', desc: 'Unpacked AP 9 Term 2 competencies: the market system, the circular flow of the economy, and measuring national income.' },
+        { id: 'r09', title: 'Unpacked Competencies_ Science 10 (Term 3).docx', category: 'Instructional Materials', subject: 'Science', grade: 'Grade 10', term: 3, type: 'DOCX', size: '2.8 MB', owner: 'John Mark D. Hernandez', school: 'butanguiad-nhs', uploaded: 'Jun 14, 2026', downloads: 0, status: 'published',
+          src: 'assets/sample-files/Unpacked%20Competencies_%20Science%2010%20%28Term%203%29.docx', preview: 'assets/sample-files/previews/Unpacked%20Competencies_%20Science%2010%20%28Term%203%29.pdf', desc: 'Unpacked Science 10 Term 3 competencies: plate tectonics, projectile motion and momentum, and electricity generation and distribution.' },
+        { id: 'r10', title: 'NAVIGATING DEPED DO_s2026_003 AI GUIDELINES.pptx', category: 'Instructional Materials', subject: 'AI in Education', grade: 'All levels', term: null, type: 'PPTX', size: '19.5 MB', owner: 'John Mark D. Hernandez', school: 'butanguiad-nhs', uploaded: 'Jul 22, 2026', downloads: 0, status: 'published',
+          src: 'assets/sample-files/NAVIGATING%20DEPED%20DO_s2026_003%20AI%20GUIDELINES.pptx', preview: 'assets/sample-files/previews/NAVIGATING%20DEPED%20DO_s2026_003%20AI%20GUIDELINES.pdf', desc: '15-slide orientation deck walking teachers through the DepEd guidelines on using AI (DO s. 2026, No. 003).' },
+        { id: 'r11', title: 'PROMPT ENGINEERING FOR CLASSROOM.pptx', category: 'Instructional Materials', subject: 'AI in Education', grade: 'All levels', term: null, type: 'PPTX', size: '12.3 MB', owner: 'John Mark D. Hernandez', school: 'butanguiad-nhs', uploaded: 'Jul 22, 2026', downloads: 0, status: 'published',
+          src: 'assets/sample-files/PROMPT%20ENGINEERING%20FOR%20CLASSROOM.pptx', preview: 'assets/sample-files/previews/PROMPT%20ENGINEERING%20FOR%20CLASSROOM.pdf', desc: '10-slide training deck on writing effective AI prompts for lesson preparation and classroom use.' },
+        { id: 'r12', title: 'IBOTO. I-Research.pdf', category: 'Research', subject: 'ICT', grade: 'Junior High School', term: null, type: 'PDF', size: '1.0 MB', owner: 'John Mark D. Hernandez', school: 'butanguiad-nhs', uploaded: 'Dec 2, 2026', downloads: 0, status: 'published',
+          src: 'assets/sample-files/IBOTO.%20I-Research.pdf', preview: 'assets/sample-files/IBOTO.%20I-Research.pdf', desc: 'Action research proposal for I-BOTO, a digitized voting portal to strengthen democratic engagement in BNHS student elections.' },
+        { id: 'f08', title: 'Grade 6 Science — Tropical Weather Patterns DLP.pdf', category: 'Lesson Plan (Contextualized)', subject: 'Science', grade: 'Grade 6', term: 2, type: 'PDF', size: '1.9 MB', owner: 'Ramon Dela Cruz', school: 'aurora-central-annex-es', uploaded: 'Nov 24, 2026', downloads: 64, status: 'published',
+          desc: 'Lesson plan on monsoons and typhoon signals, tied to PAGASA bulletins learners can read at home.' },
+        { id: 'f09', title: 'Grade 8 English — Afro-Asian Literature Reading Pack.docx', category: 'Reading Materials', subject: 'English', grade: 'Grade 8', term: 2, type: 'DOCX', size: '2.1 MB', owner: 'Clarissa Gomez', school: 'pagsangahan-nhs', uploaded: 'Nov 20, 2026', downloads: 41, status: 'published',
+          desc: 'Curated stories and poems with guided comprehension questions for independent and remedial reading.' },
+        { id: 'f10', title: 'Grade 10 Araling Panlipunan — Globalisasyon Interactive Slides.pptx', category: 'Instructional Materials', subject: 'Araling Panlipunan', grade: 'Grade 10', term: 2, type: 'PPTX', size: '4.5 MB', owner: 'Joel Navarro', school: 'pugon-nhs', uploaded: 'Nov 19, 2026', downloads: 35, status: 'published',
+          desc: 'Discussion slides on globalization\'s effect on local livelihoods, with think-pair-share prompts.' },
+        { id: 'f11', title: 'Grade 7 MAPEH — Philippine Folk Music Listening Test.pdf', category: 'Assessment', subject: 'MAPEH', grade: 'Grade 7', term: 2, type: 'PDF', size: '1.2 MB', owner: 'Marisol Tan', school: 'tumbaga-nhs', uploaded: 'Nov 17, 2026', downloads: 19, status: 'published',
+          desc: 'Listening test pairing regional folk songs with items on rhythm, melody, and cultural context; answer key included.' },
+        { id: 'f12', title: 'Grade 3 Filipino — Mga Kuwento ng Pantay Reading Booklet.pdf', category: 'Reading Materials', subject: 'Filipino', grade: 'Grade 3', term: 2, type: 'PDF', size: '2.7 MB', owner: 'Ana Liza Ramos', school: 'pantay-es', uploaded: 'Nov 16, 2026', downloads: 58, status: 'published',
+          desc: 'Short read-aloud stories set in Pantay, leveled for beginning readers, with picture cues and five questions each.' },
+        { id: 'f13', title: 'Grade 4 Mathematics — Catch-Up Fridays Numeracy Drills.docx', category: 'Programs and Interventions', subject: 'Mathematics', grade: 'Grade 4', term: 2, type: 'DOCX', size: '880 KB', owner: 'Jerome Villa', school: 'cumbahan-es', uploaded: 'Nov 13, 2026', downloads: 47, status: 'published',
+          desc: 'Ten weekly drill sets for Catch-Up Fridays targeting place value, operations, and word problems.' },
+        { id: 'f14', title: 'Action Research — Low-Cost Lab Kits and Grade 10 Science Performance.pdf', category: 'Research', subject: 'Science', grade: 'Grade 10', term: 1, type: 'PDF', size: '2.3 MB', owner: 'Rhea Santiago', school: 'lden-nhs', uploaded: 'Oct 22, 2026', downloads: 33, status: 'published',
+          desc: 'Compares learner performance before and after using lab kits built from locally available materials.' },
+        { id: 'f15', title: 'Grade 5 Mathematics — Term 2 Summative Test with TOS.xlsx', category: 'Assessment', subject: 'Mathematics', grade: 'Grade 5', term: 2, type: 'XLSX', size: '450 KB', owner: 'Grace Malabanan', school: 'pugon-es', uploaded: 'Nov 26, 2026', downloads: 29, status: 'published',
+          desc: 'Summative test with its table of specifications and an item-analysis sheet that computes mastery per competency.' },
+        { id: 'f16', title: 'Grade 4 Araling Panlipunan — Kasaysayan ng San Francisco, Quezon Module.docx', category: 'Contextualized Learning Materials', subject: 'Araling Panlipunan', grade: 'Grade 4', term: 2, type: 'DOCX', size: '3.4 MB', owner: 'Lito Reyes', school: 'djv-es', uploaded: 'Nov 23, 2026', downloads: 37, status: 'published',
+          desc: 'Local-history module on the town formerly called Aurora, with interviews learners can do with elders at home.' }
+      ];
+      const DEMO_TEACHER = 'John Mark D. Hernandez';
+      const DEMO_SCHOOL_ID = 'butanguiad-nhs';
+      const SAVED_IDS = ['f08', 'f09', 'f12'];
+
+      const SF_CAT = {
+        'Contextualized Learning Materials': 'cat-clm', 'Lesson Plan (Contextualized)': 'cat-lp',
+        'Instructional Materials': 'cat-im', 'Assessment': 'cat-as', 'Programs and Interventions': 'cat-ip',
+        'Reading Materials': 'cat-rm', 'Research': 'cat-rs'
+      };
+      const SF_TINT = { PDF: 'tint-lavender', DOCX: 'tint-rose', PPTX: 'tint-blue', XLSX: 'tint-blue' };
+      const SF_STROKE = { 'tint-lavender': '#5B2EC9', 'tint-rose': '#C83E7D', 'tint-blue': '#3B71CA' };
+      const SF_ICON = {
+        PDF: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
+        DOCX: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 12l1.5 5 1.5-4 1.5 4 1.5-5"/>',
+        PPTX: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+        XLSX: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/>'
+      };
+      const SV_EYE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+      const SV_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+      const SV_ARROW = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+
+      const h = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const schoolName = (id) => SILID_SCHOOL_NAMES[id] || id;
+      const termGrade = (f) => (f.term ? `Term ${f.term} · ` : '') + f.grade;
+      const summary = (f) => `${termGrade(f)} · ${f.subject} · ${f.type} · ${f.size}`;
+      const metaFor = (f) => `${summary(f)} · ${schoolName(f.school)}`;
+      const statusPill = (f) => f.status === 'flagged'
+        ? '<span class="status-pill status-pending"><span class="status-dot"></span>Needs revision</span>'
+        : f.status === 'taken_down'
+          ? '<span class="status-pill status-pending"><span class="status-dot"></span>Taken down</span>'
+          : '<span class="status-pill status-published"><span class="status-dot"></span>Published</span>';
+      const pill = (f) => `<span class="cat-pill ${SF_CAT[f.category] || 'cat-clm'}">${h(f.category)}</span>`;
+      const inspectAttrs = (f) => `data-inspect-title="${h(f.title)}" data-inspect-meta="${h(metaFor(f))}"`;
+      const searchText = (f) => [f.title, f.category, f.subject, f.grade, 'term ' + f.term, f.type, f.owner, schoolName(f.school), f.desc].join(' ').toLowerCase();
+      const LOCK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+      const lockPill = (f) => f.restricted ? `<span class="cat-pill cat-locked">${LOCK} Restricted · teachers only after sign-in</span>` : '';
+      const dlBtn = (f) => f.restricted
+        ? `<button type="button" class="btn-ghost-download" disabled aria-label="Download unavailable: restricted file">${LOCK} Restricted</button>`
+        : `<button type="button" class="btn-ghost-download" data-download-trigger data-download-title="${h(f.title)}">Download</button>`;
+
+      function fileCard(f, mode) {
+        const tint = SF_TINT[f.type];
+        let byline, actions;
+        if (mode === 'saved') {
+          byline = `Saved from <strong>${h(schoolName(f.school))}</strong> · ${h(f.owner)}`;
+          actions = `<div class="card-actions">${dlBtn(f)}<button type="button" class="circle-arrow-btn" ${inspectAttrs(f)} aria-label="Open ${h(f.title)}">${SV_ARROW}</button></div>`;
+        } else if (mode === 'search') {
+          byline = `Uploaded by <strong>${h(f.owner)}</strong> · ${h(schoolName(f.school))}`;
+          actions = `<div class="card-actions"><button type="button" class="btn-soft-purple" data-save-repo="${f.id}">+ Add to My Repository</button>${dlBtn(f)}<button type="button" class="circle-arrow-btn" ${inspectAttrs(f)} aria-label="View ${h(f.title)}">${SV_ARROW}</button></div>`;
+        } else if (mode === 'admin') {
+          byline = `Uploaded by <strong>${h(f.owner)}</strong> · ${h(f.uploaded)} · ${f.downloads} downloads`;
+          actions = `<div class="card-actions">${dlBtn(f)}<button type="button" class="circle-arrow-btn" ${inspectAttrs(f)} aria-label="Review ${h(f.title)}">${SV_ARROW}</button></div>`;
+        } else {
+          byline = `Uploaded by <strong>${h(f.owner)}</strong> · ${h(f.uploaded)}`;
+          actions = `<button type="button" class="circle-arrow-btn" ${inspectAttrs(f)} aria-label="Inspect ${h(f.title)}">${SV_ARROW}</button>`;
+        }
+        const flag = f.status === 'flagged' && f.flag ? `<p class="card-flag"><strong>District note:</strong> ${h(f.flag)}</p>` : '';
+        return `<article class="content-card ${tint}" data-file="${f.id}" data-category="${h(f.category)}" data-subject="${h(f.subject)}" data-grade="${h(f.grade)}" data-filetype="${f.type}" data-search-text="${h(searchText(f))}">
+            <div class="card-icon-tile" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="${SF_STROKE[tint]}" stroke-width="1.8">${SF_ICON[f.type]}</svg></div>
+            <div class="card-body">
+              <div class="card-top-row"><h3 class="card-title">${h(f.title)}</h3>${statusPill(f)}</div>
+              <div class="card-tags">${pill(f)}${lockPill(f)}</div>
+              <p class="card-summary">${h(summary(f))}</p>
+              <p class="card-desc">${h(f.desc)}</p>
+              ${flag}
+              <div class="card-footer"><span class="card-byline">${byline}</span>${actions}</div>
+            </div>
+          </article>`;
+      }
+
+      function tableRow(f) {
+        return `<tr data-file="${f.id}" data-search-text="${h(searchText(f))}">
+            <td><span class="dt-filename">${h(f.title)}</span><span class="dt-meta">${pill(f)}${lockPill(f)} ${f.type} · ${h(f.size)}</span></td>
+            <td>${h(f.subject)} · ${h(f.grade)}<br><span class="dt-meta">${f.term ? 'Term ' + f.term : 'All terms'}</span></td>
+            <td>${h(f.owner)}<br><span class="dt-meta">${h(schoolName(f.school))}</span></td>
+            <td>${statusPill(f)}</td>
+            <td class="dt-actions"><button type="button" class="btn-soft-purple" data-save-repo="${f.id}">+ Add</button>${dlBtn(f)}<button type="button" class="circle-arrow-btn" ${inspectAttrs(f)} aria-label="View ${h(f.title)}">${SV_ARROW}</button></td>
+          </tr>`;
+      }
+
+      function mgmtRow(f) {
+        const adminBtn = f.status === 'taken_down' ? '' : `<button type="button" class="btn-soft-rose" data-takedown="${f.id}">Take Down</button>`;
+        return `<div class="mgmt-file-row ${SF_TINT[f.type]}" data-file="${f.id}" data-category="${h(f.category)}">
+                <div class="mgmt-file-main">
+                  <span class="mgmt-file-type" aria-hidden="true">${f.type}</span>
+                  <div class="mgmt-file-text">
+                    <div class="card-title">${h(f.title)}</div>
+                    <div class="person-meta">${h(f.category)} · ${h(termGrade(f))} · ${h(f.subject)}</div>
+                    <div class="person-meta">Uploaded by ${h(f.owner)} · ${h(f.size)} · ${h(f.uploaded)}</div>
+                  </div>
+                </div>
+                <div class="mgmt-file-actions">
+                  ${statusPill(f)}
+                  <div class="mgmt-file-tools">
+                    <button type="button" class="mgmt-tool-btn" ${inspectAttrs(f)} aria-label="Preview ${h(f.title)}">${SV_EYE}<span>Preview</span></button>
+                    ${f.restricted ? `<span class="mgmt-locked">${LOCK} Restricted</span>` : `<button type="button" class="mgmt-tool-btn" data-download-trigger data-download-title="${h(f.title)}" aria-label="Download ${h(f.title)}">${SV_DL}<span>Download</span></button>`}
+                    ${adminBtn}
+                  </div>
+                </div>
+              </div>`;
+      }
+
+      function livePreviewItem(f) {
+        return `<button type="button" class="live-preview-item ${SF_TINT[f.type]}" data-file="${f.id}" data-preview-cat="${h(f.subject)}" ${inspectAttrs(f)}>
+                  <div>
+                    <div class="live-preview-title">${h(f.title)}</div>
+                    <div class="live-preview-meta">${pill(f)} <span>${h(schoolName(f.school))} · ${h(termGrade(f))}</span></div>
+                  </div>
+                  ${statusPill(f)}
+                </button>`;
+      }
+
+      function setInner(id, html, keepSelector) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const keep = keepSelector ? el.querySelector(keepSelector) : null;
+        el.innerHTML = html;
+        if (keep) el.appendChild(keep);
+      }
+
+      const sfVisible = SILID_FILES.filter((f) => f.status !== 'taken_down');
+      const sfSchool = sfVisible.filter((f) => f.school === DEMO_SCHOOL_ID);
+      const sfMine = SILID_FILES.filter((f) => f.owner === DEMO_TEACHER);
+      const sfSaved = SILID_FILES.filter((f) => SAVED_IDS.includes(f.id));
+      const sfSearch = sfVisible.filter((f) => f.status === 'published');
+
+      setInner('teacher-card-stack', sfSchool.map((f) => fileCard(f, 'teacher')).join(''), '.add-new-card');
+      setInner('repo-tab-saved', sfSaved.map((f) => fileCard(f, 'saved')).join(''));
+      setInner('repo-tab-published', sfMine.map((f) => fileCard(f, 'teacher')).join(''));
+      setInner('school-admin-files', sfSchool.map((f) => fileCard(f, 'admin')).join(''));
+      setInner('search-results-stack', sfSearch.map((f) => fileCard(f, 'search')).join(''));
+      const sfTbody = document.querySelector('#search-results-table tbody');
+      if (sfTbody) sfTbody.innerHTML = sfSearch.map(tableRow).join('');
+      setInner('welcome-live-cards', sfSearch.map(livePreviewItem).join(''));
+      const tabSaved = document.querySelector('[data-repo-tab="saved"]');
+      const tabPub = document.querySelector('[data-repo-tab="published"]');
+      if (tabSaved) tabSaved.textContent = `Saved from SF2 (${sfSaved.length})`;
+      if (tabPub) tabPub.textContent = `My Published Files (${sfMine.length})`;
+
+      // District search: live filter + honest count.
+      const searchInput = document.getElementById('district-search-input');
+      const searchCount = document.getElementById('search-result-count');
+      function runSearch() {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const words = q.split(/\s+/).filter(Boolean);
+        let n = 0;
+        document.querySelectorAll('#search-results-stack [data-search-text], #search-results-table tbody tr').forEach((el) => {
+          const ok = words.every((w) => el.dataset.searchText.includes(w));
+          el.style.display = ok ? '' : 'none';
+          if (ok && el.tagName === 'ARTICLE') n++;
+        });
+        const schools = new Set(sfSearch.map((f) => f.school)).size;
+        if (searchCount) searchCount.textContent = q
+          ? `${n} of ${sfSearch.length} resources match “${searchInput.value.trim()}”`
+          : `Showing ${sfSearch.length} resources from ${schools} SF2 schools`;
+      }
+      if (searchInput) {
+        searchInput.addEventListener('input', runSearch);
+        const sb = document.getElementById('district-search-btn');
+        if (sb) sb.addEventListener('click', runSearch);
+        runSearch();
+      }
+
+      /* BNHS personnel — from the school's teachers' profile (15 personnel).
+         Upload counts come from SILID_FILES; everyone is Active except
+         INACTIVE_ACCOUNTS. Replaced by the users API later. */
+      const BNHS_PERSONNEL = [
+        {
+                "name": "Christian O. Acleta",
+                "position": "School Principal I",
+                "note": "",
+                "initials": "CA"
+        },
+        {
+                "name": "Marilyn B. Regencia",
+                "position": "Head Teacher I",
+                "note": "",
+                "initials": "MR"
+        },
+        {
+                "name": "Robert T. Mendez",
+                "position": "Teacher II",
+                "note": "",
+                "initials": "RM"
+        },
+        {
+                "name": "Xyndell C. Reyes",
+                "position": "Teacher II",
+                "note": "",
+                "initials": "XR"
+        },
+        {
+                "name": "Rose Ann G. Atienza",
+                "position": "Teacher I",
+                "note": "",
+                "initials": "RA"
+        },
+        {
+                "name": "Lady Dianne B. Camanga",
+                "position": "Teacher I",
+                "note": "",
+                "initials": "LC"
+        },
+        {
+                "name": "Misciel V. Deinla",
+                "position": "Teacher I",
+                "note": "",
+                "initials": "MD"
+        },
+        {
+                "name": "Rey E. Evangelista",
+                "position": "Teacher I",
+                "note": "SHS TVL · Agri-Fishery",
+                "initials": "RE"
+        },
+        {
+                "name": "Daisy B. Gloria",
+                "position": "Teacher I",
+                "note": "",
+                "initials": "DG"
+        },
+        {
+                "name": "John Mark D. Hernandez",
+                "position": "Teacher I",
+                "note": "",
+                "initials": "JH"
+        },
+        {
+                "name": "Gre-Ann A. Maloloy-on",
+                "position": "Teacher I",
+                "note": "",
+                "initials": "GM"
+        },
+        {
+                "name": "Joy A. Picoro",
+                "position": "Teacher I",
+                "note": "",
+                "initials": "JP"
+        },
+        {
+                "name": "Mary Mnemosyne D. Rica",
+                "position": "Teacher I",
+                "note": "",
+                "initials": "MR"
+        },
+        {
+                "name": "Margie M. Sta. Ana",
+                "position": "Teacher I",
+                "note": "",
+                "initials": "MS"
+        }
+];
+      const INACTIVE_ACCOUNTS = ['Joy A. Picoro'];
+      const AV_TONES = ['av-purple', 'av-blue', 'av-rose', 'av-teal', 'av-amber'];
+      function uploadsBy(name) { return SILID_FILES.filter((f) => f.owner === name).length; }
+      function personRow(p, i, cls) {
+        const n = uploadsBy(p.name);
+        const active = !INACTIVE_ACCOUNTS.includes(p.name);
+        const meta = [p.position + (p.note ? ' · ' + p.note : ''), n ? `${n} uploads` : 'No uploads yet'].join(' · ');
+        const status = active
+          ? '<span class="status-pill status-published"><span class="status-dot"></span>Active</span>'
+          : '<span class="status-pill status-idle"><span class="status-dot"></span>Not active</span>';
+        return `<div class="${cls}"><div class="avatar avatar-sm ${AV_TONES[i % AV_TONES.length]}" aria-hidden="true">${h(p.initials)}</div>
+          <div class="person-info"><div class="person-name">${h(p.name)}</div><div class="person-meta">${h(meta)}</div></div>${cls === 'roster-row' ? status : ''}</div>`;
+      }
+      (function renderPersonnel() {
+        const roster = document.getElementById('mgmt-roster-list');
+        if (roster) roster.innerHTML = BNHS_PERSONNEL.map((p, i) => personRow(p, i, 'roster-row')).join('');
+        const count = document.getElementById('mgmt-roster-count');
+        if (count) {
+          const c = (t) => BNHS_PERSONNEL.filter((p) => p.position === t).length;
+          count.textContent = `${BNHS_PERSONNEL.length} personnel · ${c('School Principal I')} principal · ${c('Head Teacher I')} head teacher · ${c('Teacher II') + c('Teacher I')} teachers`;
+        }
+        const faculty = document.getElementById('school-faculty-list');
+        if (faculty) faculty.innerHTML = BNHS_PERSONNEL.slice(0, 4).map((p, i) => personRow(p, i, 'person-row')).join('')
+          + `<p class="people-more">+${BNHS_PERSONNEL.length - 4} more in the roster</p>`;
+        const contributors = BNHS_PERSONNEL.filter((p) => uploadsBy(p.name) > 0).sort((a, b) => uploadsBy(b.name) - uploadsBy(a.name));
+        const note = '<p class="people-more">Other BNHS teachers appear here once they upload.</p>';
+        const ac = document.getElementById('active-contributors-list');
+        if (ac) ac.innerHTML = contributors.map((p, i) => personRow(p, i, 'person-row')).join('') + note;
+        const modal = document.getElementById('roster-modal-list');
+        if (modal) modal.innerHTML = contributors.map((p, i) => personRow(p, i, 'roster-row')).join('') + note;
+      })();
+
+      window.SilidData = {
+        files: SILID_FILES,
+        renderMgmt(schoolId) {
+          const list = document.getElementById('mgmt-files-list');
+          const rows = SILID_FILES.filter((f) => f.school === schoolId);
+          if (list) list.innerHTML = rows.map(mgmtRow).join('');
+          return rows.length;
+        }
+      };
+
+      const sfToast = (msg) => document.dispatchEvent(new CustomEvent('silid:toast', { detail: msg }));
+      // Delegated actions: work for every rendered card, including re-renders.
+      document.addEventListener('click', (e) => {
+        const dl = e.target.closest('[data-download-trigger]');
+        if (dl) {
+          const card = dl.closest('[data-search-text]') || dl.closest('tr');
+          const titleEl = card ? card.querySelector('.card-title, .dt-filename') : null;
+          const title = dl.dataset.downloadTitle || (titleEl ? titleEl.textContent.trim() : 'this resource');
+          const real = SILID_FILES.find((x) => x.title === title && x.src);
+          if (real) {
+            const a = document.createElement('a');
+            a.href = real.src; a.download = real.title;
+            document.body.appendChild(a); a.click(); a.remove();
+            sfToast(`Downloading ${title}`);
+          } else {
+            sfToast(`Downloading ${title}... (sample file, front-end preview only)`);
+          }
+          return;
+        }
+        const sv = e.target.closest('[data-save-repo]');
+        if (sv) {
+          const f = SILID_FILES.find((x) => x.id === sv.dataset.saveRepo);
+          if (f && !SAVED_IDS.includes(f.id)) {
+            SAVED_IDS.push(f.id);
+            const list = document.getElementById('repo-tab-saved');
+            if (list) list.insertAdjacentHTML('afterbegin', fileCard(f, 'saved'));
+            if (tabSaved) tabSaved.textContent = `Saved from SF2 (${SAVED_IDS.length})`;
+          }
+          document.querySelectorAll(`[data-save-repo="${sv.dataset.saveRepo}"]`).forEach((b) => {
+            b.textContent = b.textContent.includes('Add to') ? '✓ Saved to My Repository' : '✓ Saved';
+            b.disabled = true;
+          });
+          sfToast(f ? `Added “${f.title}” to My Repository.` : 'Added to My Repository.');
+          return;
+        }
+        const td = e.target.closest('[data-takedown]');
+        if (td) {
+          const f = SILID_FILES.find((x) => x.id === td.dataset.takedown);
+          if (!f) return;
+          f.status = 'taken_down';
+          const row = td.closest('.mgmt-file-row');
+          if (row) row.outerHTML = mgmtRow(f);
+          document.querySelectorAll(`[data-file="${f.id}"]`).forEach((el) => { if (!el.classList.contains('mgmt-file-row')) el.remove(); });
+          sfToast(`“${f.title}” was taken down. Teachers no longer see it.`);
+        }
+      });
+
       const ROLE_PROFILES = {
         'teacher': {
           heading: 'Teacher Login',
-          subtitle: 'Sign in to San Francisco NHS · Teacher Portal',
-          email: 'mariaclara.santos@deped.gov.ph',
+          subtitle: 'Sign in to Butanguiad NHS · Teacher Portal',
+          email: 'johnmark.hernandez001@deped.gov.ph',
           cta: 'Sign In as Teacher',
           screen: 'screen-teacher'
         },
         'school-admin': {
           heading: 'School Admin Login',
-          subtitle: 'Sign in to San Francisco NHS · School Admin Portal',
-          email: 'elena.reyes@deped.gov.ph',
+          subtitle: 'Sign in to Butanguiad NHS · School Admin Portal',
+          email: 'schoolhead.bnhs@deped.gov.ph',
           cta: 'Sign In as School Admin',
           screen: 'screen-school-admin'
         },
         'district-admin': {
           heading: 'District Admin Login',
           subtitle: 'Sign in to SF2 District Office · Supervisor Portal',
-          email: 'roberto.villanueva@deped.gov.ph',
+          email: 'district.admin@deped.gov.ph',
           cta: 'Sign In as District Admin',
           screen: 'screen-district-admin'
         }
@@ -4847,6 +5072,8 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3200);
       }
+
+      document.addEventListener('silid:toast', (e) => showToast(e.detail));
 
       function switchTeacherSubview(tabKey) {
         document.querySelectorAll('.teacher-subview').forEach((v) => {
@@ -5095,7 +5322,8 @@
       const previewBrief = document.getElementById('preview-doc-brief');
       const CAT_CLASS = {
         'Contextualized Learning Materials': 'cat-clm', 'Lesson Plan (Contextualized)': 'cat-lp',
-        'Programs and Interventions': 'cat-ip', 'Assessment': 'cat-as', 'Reading Materials': 'cat-rm'
+        'Programs and Interventions': 'cat-ip', 'Assessment': 'cat-as', 'Reading Materials': 'cat-rm',
+        'Instructional Materials': 'cat-im', 'Research': 'cat-rs'
       };
       // Viewer libraries load on demand. Sprint 1: vendor these into /vendor for offline use.
       const LIBS = {
@@ -5197,6 +5425,13 @@
         const ext = getFileExt(title);
         currentReaderTitle = title || 'Untitled Resource';
         currentReaderRec = extra.fileId ? uploadedFiles.get(extra.fileId) || null : null;
+        const restricted = !!(extra.restrictedFile);
+        if (!currentReaderRec && extra.real) {
+          currentReaderRec = {
+            ext: 'PDF', title: extra.real.title, url: extra.real.preview, download: extra.real.src,
+            converted: extra.real.preview !== extra.real.src, file: { name: extra.real.title }
+          };
+        }
 
         previewDocHeading.textContent = currentReaderTitle;
         previewDocDesc.textContent = meta || '';
@@ -5208,8 +5443,19 @@
         previewDownloadBtn.classList.toggle('is-highlight', ext === 'XLSX');
         previewDownloadBtn.textContent = ext === 'XLSX' ? 'Download Excel File' : 'Download File';
 
-        if (currentReaderRec) renderLive(currentReaderRec);
-        else showMock(ext);
+        previewDownloadBtn.hidden = restricted;
+        if (restricted) {
+          readerDocPreview.style.display = 'none';
+          readerXlsxSummary.style.display = 'none';
+          readerLive.hidden = false;
+          readerLive.innerHTML = '<div class="restricted-panel"><strong>This assessment is restricted.</strong><p>Exam items are kept off the public site so learners cannot see them. Teachers will be able to preview and download it after signing in, once accounts are live.</p></div>';
+        } else if (currentReaderRec) {
+          renderLive(currentReaderRec);
+          if (currentReaderRec.converted) {
+            readerLiveNote.hidden = false;
+            readerLiveNote.textContent = `Preview of the original ${ext} file. Download it to edit or to see the exact formatting.`;
+          }
+        } else showMock(ext);
 
         openModal('preview-modal');
       }
@@ -5220,10 +5466,14 @@
         if (!btn) return;
         const card = btn.closest('.content-card');
         const descEl = card ? card.querySelector('.card-desc') : null;
+        const holder = btn.closest('[data-file]');
+        const rec = window.SilidData && holder ? window.SilidData.files.find((f) => f.id === holder.dataset.file) : null;
         openReaderFor(btn.dataset.inspectTitle, btn.dataset.inspectMeta, {
-          category: card ? card.dataset.category : '',
-          desc: descEl ? descEl.textContent.trim() : '',
-          fileId: card ? card.dataset.fileId : ''
+          category: rec ? rec.category : (card ? card.dataset.category : ''),
+          desc: rec ? rec.desc : (descEl ? descEl.textContent.trim() : ''),
+          fileId: card ? card.dataset.fileId : '',
+          real: rec && rec.src ? rec : null,
+          restrictedFile: !!(rec && rec.restricted)
         });
       });
 
@@ -5244,7 +5494,7 @@
       previewDownloadBtn.addEventListener('click', () => {
         if (currentReaderRec) {
           const a = document.createElement('a');
-          a.href = currentReaderRec.url; a.download = currentReaderRec.file.name;
+          a.href = currentReaderRec.download || currentReaderRec.url; a.download = currentReaderRec.file.name;
           document.body.appendChild(a); a.click(); a.remove();
           showToast(`Downloading ${currentReaderRec.file.name}`);
           return;
@@ -5260,14 +5510,6 @@
          Download buttons on result cards/table rows — front-end only, no
          real file transfer. Reuses the card/row's existing title.
          ---------------------------------------------------------------------- */
-      document.querySelectorAll('[data-download-trigger]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const card = btn.closest('[data-search-text]') || btn.closest('tr');
-          const titleEl = card ? card.querySelector('.card-title, .dt-filename') : null;
-          const title = titleEl ? titleEl.textContent.trim() : 'this resource';
-          showToast(`Downloading ${title}... (front-end preview only)`);
-        });
-      });
 
       /* ----------------------------------------------------------------------
          Card view / Table view toggle on Search Repository — same static
@@ -5394,9 +5636,9 @@
             <p class="card-summary">${esc(meta)}</p>
             <p class="card-desc">${esc(rec.desc)}</p>
             <div class="card-footer">
-              <span class="card-byline">Uploaded by <strong>Maria Clara Santos</strong> · just now</span>
+              <span class="card-byline">Uploaded by <strong>John Mark D. Hernandez</strong> · just now</span>
               <button type="button" class="circle-arrow-btn" aria-label="View ${esc(rec.title)}"
-                data-inspect-title="${esc(rec.title)}" data-inspect-meta="${esc(meta)} · San Francisco NHS">
+                data-inspect-title="${esc(rec.title)}" data-inspect-meta="${esc(meta)} · Butanguiad NHS">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
               </button>
             </div>
@@ -5437,7 +5679,7 @@
             applyTeacherFilters();
             closeAllModals();
             resetUpload();
-            showToast(`"${rec.title}" published to San Francisco NHS repository.`);
+            showToast(`"${rec.title}" published to Butanguiad NHS repository.`);
           }
         }, 80);
       });
@@ -5583,6 +5825,288 @@
         setUploadProgress, finishUpload, getUploadForm,
         version: 2
       });
+
+
+      /* ----------------------------------------------------------------------
+         SF2 District schools — single source of truth for the page.
+         Source: DepEd Division of Quezon / San Francisco LSB directory (13 schools).
+         Later replaced by GET /api/schools (spec §7).
+         ---------------------------------------------------------------------- */
+      const SILID_SCHOOLS = [
+        {
+                "id": "lden-nhs",
+                "name": "Lualhati D. Edaño National High School",
+                "short": "Lualhati D. Edaño NHS",
+                "level": "Secondary",
+                "head": "Rafael M. Correa",
+                "headTitle": ""
+        },
+        {
+                "id": "pagsangahan-nhs",
+                "name": "Pagsangahan National High School",
+                "short": "Pagsangahan NHS",
+                "level": "Secondary",
+                "head": "Arnold T. Baldevia",
+                "headTitle": ""
+        },
+        {
+                "id": "butanguiad-nhs",
+                "name": "Butanguiad National High School",
+                "short": "Butanguiad NHS",
+                "level": "Secondary",
+                "head": "Christian O. Acleta",
+                "headTitle": ""
+        },
+        {
+                "id": "pugon-nhs",
+                "name": "Pugon National High School",
+                "short": "Pugon NHS",
+                "level": "Secondary",
+                "head": "Miguelito A. Castillo",
+                "headTitle": ""
+        },
+        {
+                "id": "rev-nhs",
+                "name": "Renato Edaño Vicencio National High School",
+                "short": "Renato Edaño Vicencio NHS",
+                "level": "Secondary",
+                "head": "Maria Elena Baljemino",
+                "headTitle": ""
+        },
+        {
+                "id": "tumbaga-nhs",
+                "name": "Tumbaga National High School",
+                "short": "Tumbaga NHS",
+                "level": "Secondary",
+                "head": "Joevelyn L. Banquiles",
+                "headTitle": "Head Teacher I"
+        },
+        {
+                "id": "aurora-central-annex-es",
+                "name": "Aurora Central Annex I Elementary School",
+                "short": "Aurora Central Annex I ES",
+                "level": "Elementary",
+                "head": "Aden E. Velan",
+                "headTitle": "Principal I"
+        },
+        {
+                "id": "pagsangahan-es",
+                "name": "Pagsangahan Elementary School",
+                "short": "Pagsangahan ES",
+                "level": "Elementary",
+                "head": "Michael Eric D. Nombrefia",
+                "headTitle": ""
+        },
+        {
+                "id": "pugon-es",
+                "name": "Pugon Elementary School",
+                "short": "Pugon ES",
+                "level": "Elementary",
+                "head": "Lea Gagaoin",
+                "headTitle": ""
+        },
+        {
+                "id": "cumbahan-es",
+                "name": "Cumbahan Elementary School",
+                "short": "Cumbahan ES",
+                "level": "Elementary",
+                "head": "Mary Grace P. Brinoza",
+                "headTitle": ""
+        },
+        {
+                "id": "djv-es",
+                "name": "Don Juan Vercelos Elementary School",
+                "short": "Don Juan Vercelos ES",
+                "level": "Elementary",
+                "head": "Lores M. Magallon",
+                "headTitle": ""
+        },
+        {
+                "id": "pantay-es",
+                "name": "Pantay Elementary School",
+                "short": "Pantay ES",
+                "level": "Elementary",
+                "head": "Jomar P. Majadillas",
+                "headTitle": ""
+        },
+        {
+                "id": "tumbaga-es",
+                "name": "Tumbaga Elementary School",
+                "short": "Tumbaga ES",
+                "level": "Elementary",
+                "head": "Yasmin G. Montilla",
+                "headTitle": ""
+        }
+];
+
+      function fillSchoolSelects() {
+        document.querySelectorAll('select[data-school-options]').forEach((sel) => {
+          const useShort = sel.hasAttribute('data-short-names');
+          const groups = { Secondary: 'Secondary schools', Elementary: 'Elementary schools' };
+          Object.keys(groups).forEach((level) => {
+            const og = document.createElement('optgroup');
+            og.label = groups[level];
+            SILID_SCHOOLS.filter((sc) => sc.level === level).forEach((sc) => {
+              const o = document.createElement('option');
+              o.value = sc.id;
+              o.textContent = useShort ? sc.short : sc.name;
+              if (sel.dataset.defaultSchool === sc.id) o.selected = true;
+              og.appendChild(o);
+            });
+            sel.appendChild(og);
+          });
+        });
+      }
+
+      function renderDistrictSchools() {
+        const list = document.getElementById('district-schools-list');
+        if (!list) return;
+        const addBtn = list.querySelector('.add-new-card');
+        const tints = ['tint-lavender', 'tint-rose', 'tint-blue'];
+        const strokes = { 'tint-lavender': '#5B2EC9', 'tint-rose': '#C83E7D', 'tint-blue': '#3B71CA' };
+        SILID_SCHOOLS.forEach((sc, i) => {
+          const tint = tints[i % 3];
+          const art = document.createElement('article');
+          art.className = 'content-card ' + tint;
+          art.dataset.school = sc.id;
+          const head = sc.headTitle ? `${esc(sc.head)} <span class="school-head-title">(${esc(sc.headTitle)})</span>` : esc(sc.head);
+          art.innerHTML = `
+            <div class="card-icon-tile" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="${strokes[tint]}" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <h3 class="card-title">${esc(sc.name)}</h3>
+                <span class="status-pill status-published"><span class="status-dot"></span>${sc.level}</span>
+              </div>
+              <p class="card-summary">${sc.level === 'Secondary' ? 'Junior &amp; Senior High' : 'Kindergarten – Grade 6'} · San Francisco, Quezon</p>
+              <div class="card-footer">
+                <span class="card-byline">School Head: <strong>${head}</strong></span>
+                <button type="button" class="btn-soft-purple" data-view-school="${sc.id}">View Repository</button>
+              </div>
+            </div>`;
+          list.insertBefore(art, addBtn);
+        });
+      }
+
+      function applyDistrictSchoolFilter(value) {
+        document.querySelectorAll('#district-schools-list [data-school]').forEach((card) => {
+          card.style.display = value === 'all' || card.dataset.school === value ? '' : 'none';
+        });
+      }
+
+      fillSchoolSelects();
+      renderDistrictSchools();
+      const districtSelect = document.getElementById('district-school-select');
+      if (districtSelect) districtSelect.addEventListener('change', () => applyDistrictSchoolFilter(districtSelect.value));
+
+      // "View Repository" opens the management page for that school.
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-view-school]');
+        if (!btn) return;
+        const sc = SILID_SCHOOLS.find((x) => x.id === btn.dataset.viewSchool);
+        const sel = document.getElementById('mgmt-school-select');
+        if (sc && sel) { sel.value = sc.id; sel.dispatchEvent(new Event('change')); }
+        showScreen('screen-repo-mgmt');
+      });
+
+
+      /* School switcher on Repository Management. Demo files/roster exist
+         only for Butanguiad NHS; other schools show honest empty states
+         until the API (GET /api/schools/:id/files) is wired. */
+      (function () {
+        const sel = document.getElementById('mgmt-school-select');
+        if (!sel) return;
+        const meta = document.getElementById('mgmt-school-meta');
+        const list = document.getElementById('mgmt-files-list');
+        const filesEmpty = document.getElementById('mgmt-files-empty');
+        const rosterEmpty = document.getElementById('mgmt-roster-empty');
+        const rosterRows = () => document.querySelectorAll('#screen-repo-mgmt .roster-row');
+        const DEMO_SCHOOL = 'butanguiad-nhs';
+        function render() {
+          const sc = SILID_SCHOOLS.find((x) => x.id === sel.value) || SILID_SCHOOLS[0];
+          const head = sc.headTitle ? `${sc.head} (${sc.headTitle})` : sc.head;
+          meta.innerHTML = `<span class="status-pill status-published"><span class="status-dot"></span>${esc(sc.level)}</span> School Head: <strong>${esc(head)}</strong>`;
+          const demo = sc.id === DEMO_SCHOOL;
+          const n = window.SilidData ? window.SilidData.renderMgmt(sc.id) : 0;
+          list.hidden = n === 0; filesEmpty.hidden = n > 0;
+          document.getElementById('mgmt-roster-list').hidden = !demo;
+          document.getElementById('mgmt-roster-count').hidden = !demo;
+          rosterEmpty.hidden = demo;
+        }
+        function step(d) {
+          const i = SILID_SCHOOLS.findIndex((x) => x.id === sel.value);
+          sel.value = SILID_SCHOOLS[(i + d + SILID_SCHOOLS.length) % SILID_SCHOOLS.length].id;
+          render();
+        }
+        sel.addEventListener('change', render);
+        document.getElementById('mgmt-prev-school').addEventListener('click', () => step(-1));
+        document.getElementById('mgmt-next-school').addEventListener('click', () => step(1));
+        render();
+      })();
+
+      /* Profile photo: pick an image, crop to a square, keep it on this device.
+         Stored in localStorage until the API supports profile photos. */
+      (function () {
+        const MAX_BYTES = 5 * 1024 * 1024;
+        const store = {
+          get: (k) => { try { return localStorage.getItem('silid.avatar.' + k); } catch (e) { return null; } },
+          set: (k, v) => { try { localStorage.setItem('silid.avatar.' + k, v); return true; } catch (e) { return false; } },
+          del: (k) => { try { localStorage.removeItem('silid.avatar.' + k); } catch (e) {} }
+        };
+        function apply(box, url) {
+          const img = box.querySelector('.avatar-img');
+          const ini = box.querySelector('.avatar-initials');
+          const btn = box.querySelector('[data-avatar-btn]');
+          const rm = document.querySelector(`[data-avatar-remove="${box.dataset.avatarKey}"]`);
+          if (url) { img.src = url; img.hidden = false; ini.hidden = true; btn.classList.add('has-photo'); }
+          else { img.removeAttribute('src'); img.hidden = true; ini.hidden = false; btn.classList.remove('has-photo'); }
+          if (rm) rm.hidden = !url;
+        }
+        function toSquare(file) {
+          return new Promise((resolve, reject) => {
+            const url = URL.createObjectURL(file);
+            const im = new Image();
+            im.onload = () => {
+              const size = 192, c = document.createElement('canvas');
+              c.width = c.height = size;
+              const side = Math.min(im.naturalWidth, im.naturalHeight);
+              c.getContext('2d').drawImage(im, (im.naturalWidth - side) / 2, (im.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+              URL.revokeObjectURL(url);
+              resolve(c.toDataURL('image/jpeg', 0.86));
+            };
+            im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad image')); };
+            im.src = url;
+          });
+        }
+        document.querySelectorAll('.avatar-edit').forEach((box) => {
+          const key = box.dataset.avatarKey;
+          const input = box.querySelector('[data-avatar-input]');
+          box.querySelector('[data-avatar-btn]').addEventListener('click', () => input.click());
+          input.addEventListener('change', async () => {
+            const file = input.files[0];
+            input.value = '';
+            if (!file) return;
+            if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { showToast('Choose a JPG, PNG, or WebP photo.'); return; }
+            if (file.size > MAX_BYTES) { showToast('That photo is over 5 MB. Choose a smaller one.'); return; }
+            try {
+              const data = await toSquare(file);
+              apply(box, data);
+              showToast(store.set(key, data) ? 'Profile photo updated.' : 'Photo shown for now, but this browser could not save it.');
+            } catch (e) { showToast('That file could not be read as a photo. Try another one.'); }
+          });
+          apply(box, store.get(key));
+        });
+        document.addEventListener('click', (e) => {
+          const rm = e.target.closest('[data-avatar-remove]');
+          if (!rm) return;
+          const key = rm.dataset.avatarRemove;
+          store.del(key);
+          const box = document.querySelector(`.avatar-edit[data-avatar-key="${key}"]`);
+          if (box) { apply(box, null); box.querySelector('[data-avatar-btn]').focus(); }
+          showToast('Profile photo removed.');
+        });
+      })();
 
       // Resolve the screen to show on first load: a shared/bookmarked link
       // (e.g. #teacher-dashboard) or a browser refresh should land the user
