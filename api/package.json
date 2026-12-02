@@ -11,7 +11,7 @@
     "prestart": "npm run build",
     "start": "func start",
     "pretest": "npm run build",
-    "test": "node -e \"require('node:assert/strict').equal(require('./host.json').version, '2.0'); require('./dist/index.js')\""
+    "test": "vitest run"
   },
   "dependencies": { "@azure/functions": "^4.0.0" },
   "devDependencies": { "typescript": "~5.9.0", "@types/node": "^22.0.0", "vitest": "^4.0.0" }
