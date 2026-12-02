@@ -2497,6 +2497,8 @@
     @keyframes dlPulse { 50% { box-shadow:0 0 0 8px #EDE7FD, 0 8px 20px rgba(91,46,201,.35); } }
     @media (prefers-reduced-motion: reduce) { .side-panel .modal-card, #preview-download-btn.is-highlight { animation:none; } }
   </style>
+  <!-- API-WIRING:HEAD:START — backend agents may edit ONLY between these markers (CSP meta, api script tag). Design is frozen. -->
+  <!-- API-WIRING:HEAD:END -->
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -5477,6 +5479,15 @@
         document.querySelectorAll('[data-filter-menu].is-open').forEach((m) => m.classList.remove('is-open'));
       });
 
+      /* Stable UI seam for assets/js/api-client.js (backend wiring).
+         The API client calls these instead of editing markup or styles. */
+      window.SilidUI = Object.freeze({
+        showToast, showScreen, openModal, closeAllModals,
+        openReaderFor, buildUploadedCard, applyTeacherFilters, esc, catPill, fmtSize,
+        registerUploadedFile: (rec) => uploadedFiles.set(rec.id, rec),
+        teacherCardStack: () => document.getElementById('teacher-card-stack')
+      });
+
       // Resolve the screen to show on first load: a shared/bookmarked link
       // (e.g. #teacher-dashboard) or a browser refresh should land the user
       // back where they were, not reset to Welcome.
@@ -5488,5 +5499,7 @@
       });
     })();
   </script>
+  <!-- API-WIRING:START — backend agents may edit ONLY between these markers. All API code goes in assets/js/api-client.js. Do not edit markup, classes, CSS or copy anywhere else in this file. -->
+  <!-- API-WIRING:END -->
 </body>
 </html>
