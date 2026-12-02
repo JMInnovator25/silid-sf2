@@ -1,5 +1,5 @@
 import type { Pool } from 'pg';
-import { withSession } from '../lib/http';
+import { withCors, withSession } from '../lib/http';
 
 export function taxonomyHandler(db: Pool) {
   return withSession(db, 'GET', ['teacher', 'school_admin', 'district_admin'], async () => {
@@ -14,4 +14,9 @@ export function taxonomyHandler(db: Pool) {
     return { status: 200, headers: { 'Cache-Control': 'private, no-store' },
       jsonBody: { categories: categories ?? [], subjects: subjects ?? [], grades: grades ?? [], schools: schools ?? [] } };
   });
+}
+export function schoolsHandler(db: Pool) {
+  return withCors('GET', async () => ({
+    status: 200, jsonBody: { schools: (await db.query('SELECT id,name FROM schools ORDER BY name,id')).rows }
+  }));
 }

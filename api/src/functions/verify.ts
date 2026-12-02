@@ -1,3 +1,4 @@
+import { limitAuth } from '../lib/rate-limit';
 import { createHash } from 'node:crypto';
 import { type Pool, type PoolClient } from 'pg';
 import { z } from 'zod';
@@ -35,7 +36,10 @@ const verification = z.strictObject({ token: z.string().regex(/^[A-Za-z0-9_-]{43
 
 export function verifyHandler(db: Pool) {
   return withCors('POST', async req => {
-    const body = verification.safeParse(await payload(req));
+    const raw = await payload(req);
+    const limited = await limitAuth(db, req, 'verify', raw);
+    if (limited) return limited;
+    const body = verification.safeParse(raw);
     const invalid = failure(400, 'invalid_verification', 'The verification link is invalid or expired.');
     if (!body.success) return invalid;
     try {

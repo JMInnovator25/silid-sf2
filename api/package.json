@@ -5,9 +5,9 @@
   "engines": {
     "node": "22.x"
   },
-  "main": "dist/functions/signup.js",
+  "main": "dist/functions/*.js",
   "scripts": {
-    "compile": "tsc --strict --target ES2022 --module Node16 --moduleResolution Node16 --rootDir src --outDir dist src/index.ts src/db/migrate.ts src/lib/http.ts src/functions/signup.ts",
+    "compile": "tsc -p tsconfig.json",
     "build": "npm run compile",
     "lint": "npm run compile -- --noEmit --noUnusedLocals --noUnusedParameters",
     "migrate:up": "npm run build && node dist/db/migrate.js up",
@@ -15,7 +15,8 @@
     "prestart": "npm run build",
     "start": "func start",
     "pretest": "npm run build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "admin": "node dist/cli/admin.js"
   },
   "dependencies": {
     "@azure/functions": "^4.0.0",

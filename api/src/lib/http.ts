@@ -2,7 +2,7 @@ import type { HttpHandler, HttpRequest, HttpResponseInit, InvocationContext } fr
 import type { Pool } from 'pg';
 import { resolveSession, type Principal, type Role } from './access';
 
-const pagesOrigin = 'https://jminnovator25.github.io';
+
 type Method = 'GET' | 'POST';
 
 export function notFound(): HttpResponseInit {
@@ -16,6 +16,7 @@ function error(status: number, code: string, message: string): HttpResponseInit 
 // Register the route for its method and OPTIONS so preflight reaches this handler.
 export function withCors(method: Method, handler: HttpHandler): HttpHandler {
   return async (req, ctx) => {
+    const pagesOrigin = process.env.CORS_ORIGIN ?? 'https://jminnovator25.github.io';
     const origin = req.headers.get('origin');
     const headers = new Headers({ Vary: 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers' });
     if (origin !== null && origin !== pagesOrigin) {

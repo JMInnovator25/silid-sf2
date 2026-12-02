@@ -1,18 +1,16 @@
-import { taxonomyHandler } from './taxonomy';
-import { loginHandler, logoutHandler, meHandler } from './sessions';
+import { limitAuth } from '../lib/rate-limit';
 import { randomBytes } from 'node:crypto';
-import { app } from '@azure/functions';
 import { Pool } from 'pg';
 import * as argon2 from 'argon2';
 import nodemailer from 'nodemailer';
 import { z } from 'zod';
 import { withCors } from '../lib/http';
-import { failure, payload, tokenDigest, transaction, verifyHandler } from './verify';
+import { failure, payload, tokenDigest, transaction } from './verify';
 
 const registration = z.strictObject({
   fullName: z.string().trim().min(1).max(200),
   email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
-  password: z.string().min(8).max(256),
+  password: z.string().min(12).max(256),
   schoolId: z.uuid(),
   consent: z.literal(true),
   policyVersion: z.string().min(1).max(100)
@@ -28,16 +26,22 @@ async function sendVerification(email: string, token: string): Promise<void> {
     auth: { user: SMTP_USER, pass: SMTP_PASS },
     connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000
   });
+  const link = new URL(process.env.APP_BASE_URL ?? '');
+  if (link.protocol !== 'https:') throw new Error('APP_BASE_URL must use HTTPS.');
+  link.hash = 'verify=' + token;
   await mail.sendMail({
     from: MAIL_FROM, to: email, subject: 'Verify your Silid teacher account',
     text: 'If you signed up for Silid, open the following link within 24 hours to confirm your email address. ' +
-      'If you did not sign up, ignore this message.\n\nhttps://jminnovator25.github.io/silid-sf2/#verify=' + token
+      'If you did not sign up, ignore this message.\n\n' + link.href
   });
 }
 
 export function signupHandler(db: Pool, send: SendVerification = sendVerification) {
   return withCors('POST', async req => {
-    const body = registration.safeParse(await payload(req));
+    const raw = await payload(req);
+    const limited = await limitAuth(db, req, 'signup', raw);
+    if (limited) return limited;
+    const body = registration.safeParse(raw);
     if (!body.success) return failure(400, 'invalid_signup', 'Check the signup fields and accept the privacy policy.');
     const { fullName, email, password, schoolId, policyVersion } = body.data;
     const domain = (process.env.ALLOWED_EMAIL_DOMAINS ?? 'deped.gov.ph').trim().toLowerCase();
@@ -81,11 +85,3 @@ export function signupHandler(db: Pool, send: SendVerification = sendVerificatio
     }
   });
 }
-
-const db = new Pool({ connectionString: process.env.DATABASE_URL });
-app.http('signup', { route: 'auth/signup', methods: ['POST', 'OPTIONS'], authLevel: 'anonymous', handler: signupHandler(db) });
-app.http('verify', { route: 'auth/verify', methods: ['POST', 'OPTIONS'], authLevel: 'anonymous', handler: verifyHandler(db) });
-app.http('login', { route: 'auth/login', methods: ['POST', 'OPTIONS'], authLevel: 'anonymous', handler: loginHandler(db) });
-app.http('logout', { route: 'auth/logout', methods: ['POST', 'OPTIONS'], authLevel: 'anonymous', handler: logoutHandler(db) });
-app.http('me', { route: 'me', methods: ['GET', 'OPTIONS'], authLevel: 'anonymous', handler: meHandler(db) });
-app.http('taxonomy', { route: 'taxonomy', methods: ['GET', 'OPTIONS'], authLevel: 'anonymous', handler: taxonomyHandler(db) });

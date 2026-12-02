@@ -1,3 +1,4 @@
+import { limitAuth } from '../lib/rate-limit';
 import { randomBytes } from 'node:crypto';
 import { type Pool } from 'pg';
 import * as argon2 from 'argon2';
@@ -5,6 +6,7 @@ import { z } from 'zod';
 import { withCors, withSession } from '../lib/http';
 import { failure, payload, tokenDigest, transaction } from './verify';
 
+const dummyHash = '$argon2id$v=19$m=65536,t=3,p=4$qKmxg2d/tRqij/X/nDTzZg$i5HT31Py7Kq9dswI0eeEyPlx/PDNiCMPicQhpLhf+JQ';
 const credentials = z.strictObject({
   email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
   password: z.string().min(1).max(256)
@@ -13,13 +15,17 @@ const roles = ['teacher', 'school_admin', 'district_admin'] as const;
 
 export function loginHandler(db: Pool) {
   return withCors('POST', async req => {
-    const parsed = credentials.safeParse(await payload(req));
+    const raw = await payload(req);
+    const limited = await limitAuth(db, req, 'login', raw);
+    if (limited) return limited;
+    const parsed = credentials.safeParse(raw);
     if (!parsed.success) return failure(400, 'invalid_login', 'Enter your email and password.');
     const invalid = failure(401, 'invalid_credentials', 'Email or password is incorrect.');
     try {
       const found = await db.query('SELECT id,password_hash FROM users WHERE email=$1', [parsed.data.email]);
       const user = found.rows[0];
-      if (!user || !(await argon2.verify(user.password_hash, parsed.data.password))) return invalid;
+      const matches = await argon2.verify(user?.password_hash ?? dummyHash, parsed.data.password);
+      if (!user || !matches) return invalid;
       return await transaction(db, async client => {
         const active = await client.query(`
           SELECT id FROM users WHERE id=$1 AND password_hash=$2 AND verified_at IS NOT NULL

@@ -16,6 +16,7 @@ beforeAll(async () => {
   if (!process.env.DATABASE_URL) throw new Error('Set DATABASE_URL to the test database.');
   await db.query('CREATE SCHEMA ' + schema);
   await db.query(readFileSync('migrations/001.up.sql', 'utf8'));
+  await db.query(readFileSync('migrations/002.up.sql', 'utf8'));
   hash = await argon2.hash(password);
 });
 afterAll(async () => {

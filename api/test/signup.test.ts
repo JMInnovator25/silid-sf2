@@ -22,6 +22,7 @@ beforeAll(async () => {
   vi.stubEnv('POLICY_VERSION', 'test-policy');
   await db.query('CREATE SCHEMA ' + schema);
   await db.query(readFileSync('migrations/001.up.sql', 'utf8'));
+  await db.query(readFileSync('migrations/002.up.sql', 'utf8'));
 });
 afterAll(async () => {
   try { await db.query('DROP SCHEMA IF EXISTS ' + schema + ' CASCADE'); }
@@ -55,7 +56,7 @@ test('signup records an active teacher and consent; concurrent verification succ
     .toEqual([{ action: 'signup' }, { action: 'verify' }]);
 });
 
-test.each([{ email: 'a@sub.deped.gov.ph' }, { email: 'a@example.invalid' }, { role: 'school_admin' },
+test.each([{ password: '12345678901' }, { email: 'a@sub.deped.gov.ph' }, { email: 'a@example.invalid' }, { role: 'school_admin' },
   { consent: false }, { policyVersion: 'expired' }, { schoolId: randomUUID() }])('rejects invalid registration %o', async invalid => {
   const send = vi.fn();
   expect((await signupHandler(db, send)(post({ ...form(), ...invalid }), ctx)).status).toBe(400);
