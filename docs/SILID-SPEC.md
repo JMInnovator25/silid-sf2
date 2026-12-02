@@ -112,10 +112,11 @@ Version group = (owner_id, school_id, normalized original_filename). One `is_cur
 
 ---
 
-## 7. API (Sprint 1 — 13 endpoints)
+## 7. API (Sprint 1 — 14 endpoints)
 
 | Method | Path | Who | Notes |
 |---|---|---|---|
+| GET | `/api/schools` | anon | school IDs and names for signup |
 | POST | `/api/auth/signup` | anon | domain check, consent, argon2id, sends verification |
 | POST | `/api/auth/verify` | anon | single-use, expiring token |
 | POST | `/api/auth/login` | anon | 403 if unverified/deactivated; returns session token |
@@ -129,6 +130,8 @@ Version group = (owner_id, school_id, normalized original_filename). One `is_cur
 | GET | `/api/files/:id/download` | scoped | audit then 302; 410 if taken down |
 | POST | `/api/me/references` | Teacher+ | idempotent |
 | POST | `/api/files/:id/flags` | District Admin | reason required |
+
+Signup passwords must contain at least 12 characters. Signup, verify and login each allow 10 attempts per IP/email pair per 15-minute window in PostgreSQL. Excess attempts return 429 with Retry-After. Use CORS_ORIGIN for the Pages origin and APP_BASE_URL for verification links. Admin CLI commands and bootstrap rules are defined in docs/api/SILID-API.md.
 
 **Session tokens (v1):** opaque ≥256-bit random token; server stores SHA-256 digest only; idle 8 h, absolute 7 days; sent as `Authorization: Bearer`; kept in `sessionStorage`; logout revokes. CORS allows only `https://jminnovator25.github.io` (no path) and the `Authorization` header. `index.html` gets a strict Content-Security-Policy.
 

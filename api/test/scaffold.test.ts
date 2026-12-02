@@ -9,5 +9,6 @@ test('the host configuration selects the Functions v4-compatible schema', () => 
 
 test('the built Functions entry point loads', () => {
   const { main } = fromApi('./package.json');
-  expect(() => fromApi('./' + main)).not.toThrow();
+  expect(main).toBe('dist/functions/*.js');
+  expect(() => fromApi('./dist/functions/index.js')).not.toThrow();
 });

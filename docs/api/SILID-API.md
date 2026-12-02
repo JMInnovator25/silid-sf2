@@ -1,113 +1,53 @@
-# Silid — API Reference (v1)
+# Silid API reference
 
-**Version** v1.0 draft · 2026-12-02 · **Base URL:** `https://<function-app>.azurewebsites.net/api` (set in `api-client.js` as `SILID_API_BASE`)
-**Related:** `docs/SILID-SPEC.md` §7 · `2. Architecture`
+The deployed API uses HTTPS and the prefix `/api`. JSON errors have the shape `{"error":{"code":"invalid_login","message":"..."}}`. Error codes are lowercase. Protected routes require an opaque bearer token in the Authorization header. The browser keeps it in sessionStorage. Set CORS_ORIGIN to the exact Pages origin and APP_BASE_URL to the full HTTPS frontend base including its repository path.
 
----
+## Identity and taxonomy
 
-## 1. Conventions
-
-| Topic | Rule |
-|---|---|
-| Format | JSON (`application/json; charset=utf-8`), except upload (`multipart/form-data`) and download (302). |
-| Auth | `Authorization: Bearer <session_token>` on every endpoint except signup, verify, login. |
-| CORS | Allowed origin: `https://jminnovator25.github.io` only. Allowed headers: `Authorization, Content-Type`. No cookies. |
-| IDs | UUID v4 strings. |
-| Time | ISO 8601 UTC (`2026-12-02T03:41:00Z`). |
-| Pagination | `?page=1&page_size=20` (max 50). Response: `{ items, page, page_size, total }`. |
-| Errors | `{ "error": { "code": "STRING_CODE", "message": "Plain-language message", "fields": { "name": "why" } } }` |
-| Validation | zod on every body/query/param; unknown fields rejected. |
-| Rate limits | login/signup/verify: 10 / 15 min per IP+email → `429 RATE_LIMITED` with `Retry-After`. |
-| Not-allowed reads | Files outside the caller's scope return **404** (not 403), so their existence is not revealed. |
-| Audit | Every endpoint in this document writes an audit row (action in each section). |
-
-### Error codes
-| HTTP | code | When |
+| Method and route | Request | Successful response |
 |---|---|---|
-| 400 | `VALIDATION_FAILED` | bad body/query; `fields` lists problems |
-| 401 | `UNAUTHENTICATED` | missing/expired/revoked token |
-| 403 | `FORBIDDEN` | role not allowed (e.g. teacher flagging) |
-| 403 | `EMAIL_NOT_VERIFIED` / `ACCOUNT_DEACTIVATED` | login blocked |
-| 404 | `NOT_FOUND` | missing or out of scope |
-| 409 | `ALREADY_EXISTS` | email already registered |
-| 410 | `GONE` | file taken down |
-| 413 | `FILE_TOO_LARGE` | > `MAX_UPLOAD_MB` |
-| 415 | `UNSUPPORTED_FILE_TYPE` | not PDF/DOCX/PPTX/XLSX or content mismatch |
-| 422 | `DOMAIN_NOT_ALLOWED` | email not `@deped.gov.ph` |
-| 429 | `RATE_LIMITED` | too many attempts |
-| 502 | `STORAGE_UNAVAILABLE` | OneDrive/Graph failed; nothing was published |
+| GET /schools | Public | 200 `{schools:[{id,name}]}`, ordered by name and ID |
+| POST /auth/signup | Public JSON with fullName, email, password (12–256 characters), schoolId, consent:true and policyVersion | 202 `{"message":"Check your email for verification instructions."}` including duplicate registrations |
+| POST /auth/verify | Public JSON with token from the email link | 204, empty body |
+| POST /auth/login | Public JSON with email and password | 200 `{token}` |
+| GET /me | Bearer | 200 `{id,name,schoolId,role}` |
+| POST /auth/logout | Bearer | 204, empty body |
+| GET /taxonomy | Bearer | 200 `{categories,subjects,grades,schools}`; each array contains id/name records |
 
----
+Signup enforces the exact configured domain and the current policy version. Verification links expire in 24 hours and are consumed once. Successful signup, verification, login and logout are audited. Sessions expire after eight idle hours or seven days total.
 
-## 2. Objects
+| HTTP | Implemented codes |
+|---|---|
+| 400 | invalid_signup, invalid_school, invalid_domain, policy_changed, invalid_verification, invalid_login |
+| 401 | invalid_credentials, unauthorized |
+| 403 | account_unavailable, forbidden, origin_denied, preflight_denied |
+| 404 / 405 | not_found / method_denied |
+| 429 | rate_limited; Retry-After is the number of seconds until the window resets |
+| 503 | signup_unavailable, verification_unavailable, login_unavailable, auth_unavailable |
 
-```jsonc
-// User (as returned by /me and login)
-{ "id": "uuid", "full_name": "Maria Clara Santos", "email": "mariaclara.santos@deped.gov.ph",
-  "role": "teacher", "school": { "id": "uuid", "name": "San Francisco NHS" } }
+PostgreSQL counts ten attempts per authentication route and normalized IP/email pair in a 15-minute window, including malformed requests. Verification obtains the email from the token digest; unrecognized tokens share the IP's unknown-email bucket. Deploy behind a trusted ingress that appends or overwrites the rightmost X-Forwarded-For address. Requests missing a valid address share an unknown-IP bucket.
 
-// File (public shape — never includes onedrive ids or URLs)
-{ "id": "uuid", "title": "Grade 7 Science — Local Ecosystems Activity Sheet.docx",
-  "description": "Field activity sheet where learners observe ...",
-  "category": { "id": "uuid", "name": "Contextualized Learning Materials" },
-  "subject": "Science", "grade_level": "Grade 7", "quarter": 2,
-  "file_type": "DOCX", "file_size": 1153434, "version": 1,
-  "status": "published",                       // published | flagged_for_revision | taken_down
-  "owner": { "id": "uuid", "full_name": "Maria Clara Santos" },
-  "school": { "id": "uuid", "name": "San Francisco NHS" },
-  "uploaded_at": "2026-12-02T03:41:00Z",
-  "flag": null                                 // owner/admins only: { "reason": "...", "flagged_at": "..." }
-}
-```
+## Administrator CLI
 
----
+Build with `npm --prefix api run build`. Set DATABASE_URL for the trusted operator connection and SILID_ADMIN_TOKEN to the operator's current bearer token. Run `npm --prefix api run admin -- <command> [arguments]`.
 
-## 3. Identity
+| Command | Authority and effect |
+|---|---|
+| create-district-admin USER_ID | Promote a verified active teacher. The first district admin is bootstrapped by a trusted DB operator without a token when no district admin exists. Subsequent promotions require a district admin session. |
+| create-school-admin USER_ID | District Admin promotes a verified active teacher in their current school. |
+| deactivate-user USER_ID | District Admin can deactivate a teacher or School Admin. School Admin can deactivate a teacher currently in their school. |
+| reassign-teacher USER_ID DESTINATION_SCHOOL_ID | District Admin, or School Admin of the teacher's current school, transfers the teacher to a listed school. |
+| list-users | District Admin lists district users; School Admin lists their school. Returns identifiers, names, roles, status and school IDs. |
 
-### POST `/auth/signup` — public · audit `auth.signup`
-```json
-{ "full_name": "Juan Dela Cruz", "email": "juan.delacruz@deped.gov.ph",
-  "password": "≥12 chars", "school_id": "uuid", "consent": true, "policy_version": "2026-12" }
-```
-**201** `{ "status": "verification_sent" }` · 400 · 409 `ALREADY_EXISTS` · 422 `DOMAIN_NOT_ALLOWED`
-Rules: domain exact match on `ALLOWED_EMAIL_DOMAINS`, case-insensitive; `consent` must be `true`; role is always `teacher`; account active but unverified.
+Administrator creation starts with a verified account. Mutations revoke the target's sessions and write an audit record in the same transaction. Keep database access restricted to trusted operators.
 
-### POST `/auth/verify` — public · audit `auth.verify`
-`{ "token": "from email link" }` → **200** `{ "status": "verified" }` · 400 (expired/used/invalid — same message for all)
-Token: single use, 24 h expiry, stored as SHA-256 digest.
-
-### POST `/auth/login` — public · audit `auth.login` (success and failure, no password)
-`{ "email": "...", "password": "..." }`
-**200** `{ "token": "opaque", "expires_at": "...", "user": User }` · 401 (generic "Email or password is incorrect") · 403 `EMAIL_NOT_VERIFIED` / `ACCOUNT_DEACTIVATED` · 429
-Client stores `token` in `sessionStorage`. Idle timeout 8 h, absolute 7 days.
-
-### POST `/auth/logout` — any · audit `auth.logout`
-**204**. Revokes the current token.
-
-### GET `/me` — any · audit none (high frequency) 
-**200** `User`. Used by the page on load to restore the screen for the user's role.
-
----
-
-## 4. Taxonomy
-
-### GET `/taxonomy` — any authenticated (also public for signup's school list)
-```json
-{ "categories": [ { "id": "uuid", "name": "Contextualized Learning Materials" }, "..." ],
-  "subjects": [ "Araling Panlipunan", "English", "Filipino", "Mathematics", "Science", "MAPEH", "TLE", "Values Education" ],
-  "grade_levels": [ "Kindergarten", "Grade 1", "…", "Grade 12" ],
-  "schools": [ { "id": "uuid", "name": "Butanguiad NHS", "type": "secondary" } ],
-  "upload": { "max_mb": 50, "types": ["PDF","DOCX","PPTX","XLSX"] } }
-```
-Grade list for a user may be narrowed by school type.
-
----
+## Planned Sprint 1b routes
 
 ## 5. Files
 
 ### POST `/files` — Teacher, School Admin (own school) · audit `file.upload`
 `multipart/form-data`: `file`, `title`, `description` (≤160), `category_id`, `subject`, `grade_level`, `quarter` (1–4, optional)
-**201** `File` · 400 · 413 · 415 · 502 `STORAGE_UNAVAILABLE`
+**201** `File` · 400 · 413 · 415 · 502 `storage_unavailable`
 - Validates size, extension, MIME, signature, matching OOXML part.
 - Same owner + school + normalized original filename → new version; previous version stops being current; open flag resolved.
 - Returns only after OneDrive **and** DB both succeed. On DB failure the uploaded item is deleted.
@@ -127,7 +67,7 @@ Query: `category_id, subject, grade_level, file_type, status, page, page_size`
 { "kind": "xlsx_summary", "sheets": ["Q2","Tracker"], "rows": 142, "columns": 8,
   "header": ["Student No.","Subject","Q2 Grade"], "sample_rows": [["2026-0114","Science","88"]] }  // XLSX
 ```
-404 · 410 `GONE`
+404 · 410 `gone`
 
 ### GET `/files/:id/download` — scoped · audit `file.download`
 **302** `Location: <short-lived Graph downloadUrl>` · 404 · 410

@@ -2,17 +2,34 @@
   "name": "silid-api",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": "22.x" },
-  "main": "dist/index.js",
+  "engines": {
+    "node": "22.x"
+  },
+  "main": "dist/functions/*.js",
   "scripts": {
-    "compile": "tsc --strict --target ES2022 --module Node16 --moduleResolution Node16 --rootDir src --outDir dist src/index.ts",
+    "compile": "tsc -p tsconfig.json",
     "build": "npm run compile",
     "lint": "npm run compile -- --noEmit --noUnusedLocals --noUnusedParameters",
+    "migrate:up": "npm run build && node dist/db/migrate.js up",
+    "migrate:down": "npm run build && node dist/db/migrate.js down",
     "prestart": "npm run build",
     "start": "func start",
     "pretest": "npm run build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "admin": "node dist/cli/admin.js"
   },
-  "dependencies": { "@azure/functions": "^4.0.0" },
-  "devDependencies": { "typescript": "~5.9.0", "@types/node": "^22.0.0", "vitest": "^4.0.0" }
+  "dependencies": {
+    "@azure/functions": "^4.0.0",
+    "argon2": "^0.45.2",
+    "nodemailer": "^10.6.2",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "typescript": "~5.9.0",
+    "vitest": "^4.0.0"
+  }
 }
