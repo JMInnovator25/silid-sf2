@@ -2438,6 +2438,64 @@
         grid-template-columns: 1fr;
       }
     }
+  
+    /* ===== Sprint-1 additions: category pills, card brief, upload dropzone, side panel ===== */
+    .card-tags { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 4px; }
+    .card-tags:empty { display:none; }
+    .cat-pill { display:inline-flex; align-items:center; padding:4px 12px; border-radius:999px; font-size:0.74rem; font-weight:700; line-height:1.3; border:1px solid transparent; white-space:nowrap; }
+    .cat-clm { background:#EDE7FD; color:#4A25A8; border-color:#D9CCFB; }
+    .cat-lp  { background:#E6F0FF; color:#1E4FA8; border-color:#C8DBFB; }
+    .cat-ip  { background:#FFF1E0; color:#8A4200; border-color:#FBD9B0; }
+    .cat-as  { background:#FDE8EF; color:#A3245A; border-color:#F7C8DA; }
+    .cat-rm  { background:#E4F6EC; color:#17663D; border-color:#BFE6CF; }
+    .card-desc { font-size:0.88rem; line-height:1.5; color:var(--text-primary); margin:4px 0 8px; max-width:62ch;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .visually-hidden { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    .field-label { display:block; font-weight:700; font-size:0.88rem; margin-bottom:6px; }
+    .field-hint { font-weight:500; color:var(--text-secondary); font-size:0.8rem; }
+    .upload-dropzone { display:flex; flex-direction:column; align-items:center; gap:6px; padding:22px 16px; border:2px dashed #CDBDF6; border-radius:16px; background:#FAF7FF; color:var(--accent-solid); text-align:center; cursor:pointer; transition:border-color .15s, background .15s; }
+    .upload-dropzone:hover, .upload-dropzone.is-dragover { border-color:var(--accent-solid); background:#F2ECFF; }
+    .upload-dropzone:focus-within { outline:3px solid #B9A2F5; outline-offset:2px; }
+    .upload-dropzone.has-error { border-color:#C62828; background:#FFF5F5; }
+    .dropzone-title { font-weight:700; color:var(--text-primary); }
+    .dropzone-help { font-size:0.8rem; color:var(--text-secondary); }
+    .selected-file-chip { display:flex; align-items:center; gap:10px; margin-top:10px; padding:8px 10px; border-radius:12px; background:#F4EEFF; }
+    .selected-file-chip[hidden] { display:none; }
+    .selected-file-name { flex:1; font-weight:600; font-size:0.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .selected-file-size { font-size:0.8rem; color:var(--text-secondary); }
+    .chip-clear { width:28px; height:28px; border-radius:50%; border:none; background:#fff; cursor:pointer; font-size:1rem; }
+    .field-error { color:#C62828; font-size:0.8rem; margin-top:4px; }
+    .field-error:empty { display:none; }
+    .form-input.is-invalid { border-color:#C62828; }
+    .form-textarea { resize:vertical; min-height:64px; font-family:inherit; }
+    .form-output { display:flex; align-items:center; color:var(--text-secondary); background:#F7F5FC; }
+    .field-row-between { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+    .char-count { font-size:0.75rem; color:var(--text-secondary); margin-left:auto; }
+    .upload-progress { display:flex; align-items:center; gap:12px; margin-top:8px; }
+    .upload-progress[hidden] { display:none; }
+    .upload-progress-bar { flex:1; height:8px; border-radius:999px; background:#EDE7FD; overflow:hidden; }
+    .upload-progress-fill { height:100%; width:0; background:var(--accent-gradient); transition:width .12s linear; }
+    .upload-progress-label { font-size:0.8rem; color:var(--text-secondary); min-width:110px; text-align:right; }
+
+    /* Side-panel document viewer */
+    .modal-backdrop.side-panel { justify-content:flex-end; align-items:stretch; padding:0; overflow:hidden; }
+    .side-panel .modal-card { max-width:min(760px, 100vw); height:100vh; height:100dvh; border-radius:24px 0 0 24px; display:flex; flex-direction:column; animation:panelIn .22s ease-out; }
+    .side-panel .modal-body { flex:1; overflow-y:auto; }
+    .side-panel .reader-preview-area { min-height:48vh; }
+    @keyframes panelIn { from { transform:translateX(40px); opacity:0; } to { transform:none; opacity:1; } }
+    @media (max-width: 640px) { .side-panel .modal-card { border-radius:0; } .side-panel .modal-footer { flex-wrap:wrap; } }
+    .panel-brief { font-size:0.92rem; line-height:1.55; margin:6px 0 12px; }
+    .panel-brief[hidden], .reader-live[hidden], #reader-live-note[hidden] { display:none; }
+    .reader-live { border:1px solid var(--tint-lavender-border); border-radius:16px; background:#F7F5FC; padding:12px; margin-top:6px; }
+    .reader-live iframe { width:100%; height:68vh; border:0; border-radius:10px; background:#fff; }
+    .slide-stack { display:flex; flex-direction:column; gap:12px; }
+    .slide-frame { aspect-ratio:16/9; background:#fff; border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.08); padding:18px 22px; overflow:auto; }
+    .slide-frame .slide-no { font-size:0.72rem; color:var(--text-secondary); font-weight:700; }
+    .slide-frame h4 { font-size:1.05rem; margin:6px 0 8px; }
+    .slide-frame li { font-size:0.88rem; margin-left:18px; }
+    #preview-download-btn.is-highlight { padding-inline:26px; box-shadow:0 0 0 4px #D9CCFB, 0 8px 20px rgba(91,46,201,.35); animation:dlPulse 1.8s ease-in-out 2; }
+    @keyframes dlPulse { 50% { box-shadow:0 0 0 8px #EDE7FD, 0 8px 20px rgba(91,46,201,.35); } }
+    @media (prefers-reduced-motion: reduce) { .side-panel .modal-card, #preview-download-btn.is-highlight { animation:none; } }
   </style>
 </head>
 <body>
@@ -3313,10 +3371,11 @@
               <button type="button" class="filter-pill" data-filter-btn="category"><span>Category: All</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button>
               <div class="filter-menu" data-filter-menu="category">
                 <button type="button" class="filter-option is-active" data-filter-val="All">All Categories</button>
-                <button type="button" class="filter-option" data-filter-val="Lesson Plan">Lesson Plan</button>
-                <button type="button" class="filter-option" data-filter-val="Worksheet">Worksheet</button>
-                <button type="button" class="filter-option" data-filter-val="Presentation">Presentation</button>
+                <button type="button" class="filter-option" data-filter-val="Contextualized Learning Materials">Contextualized Learning Materials</button>
+                <button type="button" class="filter-option" data-filter-val="Lesson Plan (Contextualized)">Lesson Plan (Contextualized)</button>
+                <button type="button" class="filter-option" data-filter-val="Programs and Interventions">Programs and Interventions</button>
                 <button type="button" class="filter-option" data-filter-val="Assessment">Assessment</button>
+                <button type="button" class="filter-option" data-filter-val="Reading Materials">Reading Materials</button>
               </div>
             </div>
             <div class="filter-wrap">
@@ -3346,6 +3405,7 @@
                 <button type="button" class="filter-option" data-filter-val="PDF">PDF</button>
                 <button type="button" class="filter-option" data-filter-val="DOCX">DOCX</button>
                 <button type="button" class="filter-option" data-filter-val="PPTX">PPTX</button>
+                <button type="button" class="filter-option" data-filter-val="XLSX">XLSX</button>
               </div>
             </div>
             <button type="button" id="teacher-clear-filters" class="btn-soft-purple" style="display:none;">Clear filters</button>
@@ -3353,7 +3413,7 @@
 
           <!-- Pastel File Cards -->
           <div id="teacher-card-stack" class="card-stack">
-            <article class="content-card tint-lavender" data-category="Lesson Plan" data-subject="Araling Panlipunan" data-grade="Grade 8" data-filetype="PDF">
+            <article class="content-card tint-lavender" data-subject="Araling Panlipunan" data-grade="Grade 8" data-filetype="PDF" data-category="Lesson Plan (Contextualized)">
               <div class="card-icon-tile" aria-hidden="true">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               </div>
@@ -3362,17 +3422,19 @@
                   <h2 class="card-title">Q2 Araling Panlipunan 8 — Panahon ng Eksplorasyon DLP.pdf</h2>
                   <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
                 </div>
-                <p class="card-summary">Quarter 2 · Grade 8 · Lesson Plan · PDF · 2.4 MB</p>
+                <div class="card-tags"><span class="cat-pill cat-lp">Lesson Plan (Contextualized)</span></div>
+                <p class="card-summary">Quarter 2 · Grade 8 · PDF · 2.4 MB</p>
+                <p class="card-desc">Contextualized DLP on the Age of Exploration using Quezon coastal-trade examples; 4A's flow for one 60-minute session.</p>
                 <div class="card-footer">
                   <span class="card-byline">Uploaded by <strong>Maria Clara Santos</strong></span>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Q2 Araling Panlipunan 8 — Panahon ng Eksplorasyon DLP.pdf" data-inspect-meta="Quarter 2 · Grade 8 · Lesson Plan · PDF · 2.4 MB · San Francisco NHS" aria-label="Inspect Q2 Araling Panlipunan 8 DLP">
+                  <button type="button" class="circle-arrow-btn" data-inspect-title="Q2 Araling Panlipunan 8 — Panahon ng Eksplorasyon DLP.pdf" data-inspect-meta="Quarter 2 · Grade 8 · PDF · 2.4 MB · San Francisco NHS" aria-label="Inspect Q2 Araling Panlipunan 8 DLP">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                   </button>
                 </div>
               </div>
             </article>
 
-            <article class="content-card tint-rose" data-category="Worksheet" data-subject="Science" data-grade="Grade 7" data-filetype="DOCX">
+            <article class="content-card tint-rose" data-subject="Science" data-grade="Grade 7" data-filetype="DOCX" data-category="Contextualized Learning Materials">
               <div class="card-icon-tile" aria-hidden="true">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C83E7D" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v6.5L5.5 18a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
               </div>
@@ -3381,17 +3443,19 @@
                   <h2 class="card-title">Grade 7 Science — Local Ecosystems Activity Sheet.docx</h2>
                   <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
                 </div>
-                <p class="card-summary">Quarter 2 · Grade 7 · Worksheet · DOCX · 1.1 MB</p>
+                <div class="card-tags"><span class="cat-pill cat-clm">Contextualized Learning Materials</span></div>
+                <p class="card-summary">Quarter 2 · Grade 7 · DOCX · 1.1 MB</p>
+                <p class="card-desc">Field activity sheet where learners observe and classify organisms found in their own barangay's ecosystem.</p>
                 <div class="card-footer">
                   <span class="card-byline">Uploaded by <strong>Maria Clara Santos</strong></span>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 7 Science — Local Ecosystems Activity Sheet.docx" data-inspect-meta="Quarter 2 · Grade 7 · Worksheet · DOCX · 1.1 MB · San Francisco NHS" aria-label="Inspect Grade 7 Science Activity Sheet">
+                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 7 Science — Local Ecosystems Activity Sheet.docx" data-inspect-meta="Quarter 2 · Grade 7 · DOCX · 1.1 MB · San Francisco NHS" aria-label="Inspect Grade 7 Science Activity Sheet">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                   </button>
                 </div>
               </div>
             </article>
 
-            <article class="content-card tint-blue" data-category="Presentation" data-subject="Mathematics" data-grade="Grade 9" data-filetype="PPTX">
+            <article class="content-card tint-blue" data-subject="Mathematics" data-grade="Grade 9" data-filetype="PPTX" data-category="Contextualized Learning Materials">
               <div class="card-icon-tile" aria-hidden="true">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B71CA" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
               </div>
@@ -3400,17 +3464,19 @@
                   <h2 class="card-title">Grade 9 Mathematics — Quadratic Functions Slide Deck.pptx</h2>
                   <span class="status-pill status-pending"><span class="status-dot"></span>Pending</span>
                 </div>
-                <p class="card-summary">Quarter 2 · Grade 9 · Presentation · PPTX · 5.8 MB</p>
+                <div class="card-tags"><span class="cat-pill cat-clm">Contextualized Learning Materials</span></div>
+                <p class="card-summary">Quarter 2 · Grade 9 · PPTX · 5.8 MB</p>
+                <p class="card-desc">Slide deck introducing quadratic functions through graphing, vertex form, and real-life projectile examples.</p>
                 <div class="card-footer">
                   <span class="card-byline">Uploaded by <strong>Maria Clara Santos</strong></span>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 9 Mathematics — Quadratic Functions Slide Deck.pptx" data-inspect-meta="Quarter 2 · Grade 9 · Presentation · PPTX · 5.8 MB · Pending School Admin Review" aria-label="Inspect Grade 9 Mathematics Slide Deck">
+                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 9 Mathematics — Quadratic Functions Slide Deck.pptx" data-inspect-meta="Quarter 2 · Grade 9 · PPTX · 5.8 MB · Pending School Admin Review" aria-label="Inspect Grade 9 Mathematics Slide Deck">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                   </button>
                 </div>
               </div>
             </article>
 
-            <article class="content-card tint-lavender" data-category="Assessment" data-subject="English" data-grade="Grade 10" data-filetype="PDF">
+            <article class="content-card tint-lavender" data-subject="English" data-grade="Grade 10" data-filetype="PDF" data-category="Assessment">
               <div class="card-icon-tile" aria-hidden="true">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
               </div>
@@ -3419,10 +3485,33 @@
                   <h2 class="card-title">Grade 10 English — Argumentative Essay Rubric.pdf</h2>
                   <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
                 </div>
-                <p class="card-summary">Quarter 2 · Grade 10 · Assessment · PDF · 640 KB</p>
+                <div class="card-tags"><span class="cat-pill cat-as">Assessment</span></div>
+                <p class="card-summary">Quarter 2 · Grade 10 · PDF · 640 KB</p>
+                <p class="card-desc">Analytic rubric scoring claim, evidence, reasoning, and mechanics for Grade 10 argumentative essays.</p>
                 <div class="card-footer">
                   <span class="card-byline">Uploaded by <strong>Maria Clara Santos</strong></span>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 10 English — Argumentative Essay Rubric.pdf" data-inspect-meta="Quarter 2 · Grade 10 · Assessment · PDF · 640 KB · San Francisco NHS" aria-label="Inspect Grade 10 English Rubric">
+                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 10 English — Argumentative Essay Rubric.pdf" data-inspect-meta="Quarter 2 · Grade 10 · PDF · 640 KB · San Francisco NHS" aria-label="Inspect Grade 10 English Rubric">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="content-card tint-blue" data-subject="Mathematics" data-grade="Grade 8" data-filetype="XLSX" data-category="Programs and Interventions">
+              <div class="card-icon-tile" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B71CA" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+              </div>
+              <div class="card-body">
+                <div class="card-top-row">
+                  <h2 class="card-title">Grade 8 Mathematics — Numeracy Intervention Progress Tracker.xlsx</h2>
+                  <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
+                </div>
+                <div class="card-tags"><span class="cat-pill cat-ip">Programs and Interventions</span></div>
+                <p class="card-summary">Quarter 2 · Grade 8 · XLSX · 320 KB</p>
+                <p class="card-desc">Learner-by-learner tracker for a 10-week numeracy intervention: baseline, weekly checks, and exit scores.</p>
+                <div class="card-footer">
+                  <span class="card-byline">Uploaded by <strong>Maria Clara Santos</strong></span>
+                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 8 Mathematics — Numeracy Intervention Progress Tracker.xlsx" data-inspect-meta="Quarter 2 · Grade 8 · XLSX · 320 KB · San Francisco NHS" aria-label="Inspect Numeracy Intervention Tracker">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                   </button>
                 </div>
@@ -3437,31 +3526,6 @@
                 <div class="add-new-title">+ Add New Upload</div>
                 <p class="add-new-desc">Share lesson plans, modules, or worksheets with SF2</p>
               </div>
-            </button>
-          </div>
-
-          <h2 class="section-title">Quick SF2 Guides &amp; Templates</h2>
-          <div class="resource-grid">
-            <button type="button" class="resource-card" data-inspect-title="SF2 Lesson Templates (DLP / DLL Pack)" data-inspect-meta="Official DepEd Region IV-A MATATAG Daily Lesson Plan & Log templates for SF2 teachers.">
-              <div class="resource-badge" style="background:#F4EEFF;color:#5B2EC9;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              </div>
-              <h3>SF2 Lesson Templates</h3>
-              <p>Ready-to-use DepEd DLP and DLL document formats.</p>
-            </button>
-            <button type="button" class="resource-card" data-inspect-title="MATATAG MELCs Quarter 2 Guide" data-inspect-meta="Most Essential Learning Competencies reference codes for Grades 7–10 across all SF2 learning areas.">
-              <div class="resource-badge" style="background:#FDF0F6;color:#C83E7D;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              </div>
-              <h3>MATATAG MELCs Guide</h3>
-              <p>Quarter 2 competency codes for Grades 7 to 10.</p>
-            </button>
-            <button type="button" class="resource-card" data-inspect-title="Upload Quality Checklist" data-inspect-meta="Standard file naming, rubric alignment, and 25 MB formatting checklist before School Admin review.">
-              <div class="resource-badge" style="background:#EEF5FE;color:#3B71CA;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              </div>
-              <h3>Upload Quality Checklist</h3>
-              <p>Naming conventions and file size tips before submitting.</p>
             </button>
           </div>
         </div>
@@ -3479,7 +3543,7 @@
           </div>
 
           <div id="repo-tab-saved" class="card-stack">
-            <article class="content-card tint-lavender">
+            <article class="content-card tint-lavender" data-category="Lesson Plan (Contextualized)" data-filetype="PDF">
               <div class="card-icon-tile" aria-hidden="true">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               </div>
@@ -3488,7 +3552,9 @@
                   <h2 class="card-title">Grade 6 Science — Tropical Weather Patterns DLP.pdf</h2>
                   <span class="status-pill status-published"><span class="status-dot"></span>Saved</span>
                 </div>
+                <div class="card-tags"><span class="cat-pill cat-lp">Lesson Plan (Contextualized)</span></div>
                 <p class="card-summary">Saved from Aurora Central ES · Uploaded by Ramon Dela Cruz</p>
+                <p class="card-desc">Lesson plan on monsoons and typhoon signals, tied to PAGASA bulletins learners can read at home.</p>
                 <div class="card-footer">
                   <span class="card-byline">Quarter 2 · Science · 1.9 MB</span>
                   <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 6 Science — Tropical Weather Patterns DLP.pdf" data-inspect-meta="Saved from Aurora Central ES · Uploaded by Ramon Dela Cruz" aria-label="Open saved file">
@@ -3498,7 +3564,7 @@
               </div>
             </article>
 
-            <article class="content-card tint-rose">
+            <article class="content-card tint-rose" data-category="Reading Materials" data-filetype="DOCX">
               <div class="card-icon-tile" aria-hidden="true">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C83E7D" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               </div>
@@ -3507,7 +3573,9 @@
                   <h2 class="card-title">Grade 8 English — Afro-Asian Literature Reading Pack.docx</h2>
                   <span class="status-pill status-published"><span class="status-dot"></span>Saved</span>
                 </div>
+                <div class="card-tags"><span class="cat-pill cat-rm">Reading Materials</span></div>
                 <p class="card-summary">Saved from Poblacion Integrated School · Uploaded by Clarissa Gomez</p>
+                <p class="card-desc">Curated stories and poems with guided comprehension questions for independent and remedial reading.</p>
                 <div class="card-footer">
                   <span class="card-byline">Quarter 2 · English · 2.7 MB</span>
                   <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 8 English — Afro-Asian Literature Reading Pack.docx" data-inspect-meta="Saved from Poblacion Integrated School · Uploaded by Clarissa Gomez" aria-label="Open saved file">
@@ -3519,7 +3587,7 @@
           </div>
 
           <div id="repo-tab-published" class="card-stack" style="display:none;">
-            <article class="content-card tint-blue">
+            <article class="content-card tint-blue" data-category="Lesson Plan (Contextualized)" data-filetype="PDF">
               <div class="card-icon-tile" aria-hidden="true">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B71CA" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               </div>
@@ -3528,7 +3596,9 @@
                   <h2 class="card-title">Q2 Araling Panlipunan 8 — Panahon ng Eksplorasyon DLP.pdf</h2>
                   <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
                 </div>
+                <div class="card-tags"><span class="cat-pill cat-lp">Lesson Plan (Contextualized)</span></div>
                 <p class="card-summary">Shared across all 12 SF2 schools · 64 district downloads</p>
+                <p class="card-desc">Contextualized DLP on the Age of Exploration using Quezon coastal-trade examples; 4A's flow for one 60-minute session.</p>
               </div>
             </article>
           </div>
@@ -3727,7 +3797,7 @@
 
         <h2 class="section-title">School Repository Submissions</h2>
         <div class="card-stack">
-          <article class="content-card tint-lavender">
+          <article class="content-card tint-lavender" data-category="Contextualized Learning Materials" data-filetype="PDF">
             <div class="card-icon-tile" aria-hidden="true">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </div>
@@ -3736,12 +3806,14 @@
                 <h3 class="card-title">Grade 8 Filipino — Balagtasan Learning Module.pdf</h3>
                 <span class="status-pill status-pending"><span class="status-dot"></span>Pending</span>
               </div>
-              <p class="card-summary">Quarter 2 · Grade 8 · Self-Learning Module · PDF · 3.2 MB</p>
+                <div class="card-tags"><span class="cat-pill cat-clm">Contextualized Learning Materials</span></div>
+              <p class="card-summary">Quarter 2 · Grade 8 · PDF · 3.2 MB</p>
+                <p class="card-desc">Self-paced module on the balagtasan form, with model verses and a short performance task.</p>
               <div class="card-footer">
                 <span class="card-byline">Uploaded by <strong>Lorna Bautista</strong></span>
                 <div class="card-actions">
                   <button type="button" class="btn-soft-purple" data-approve-btn>Approve &amp; Publish</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 8 Filipino — Balagtasan Learning Module.pdf" data-inspect-meta="Quarter 2 · Grade 8 · Self-Learning Module · Uploaded by Lorna Bautista" aria-label="Review file">
+                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 8 Filipino — Balagtasan Learning Module.pdf" data-inspect-meta="Quarter 2 · Grade 8 · Uploaded by Lorna Bautista" aria-label="Review file">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                   </button>
                 </div>
@@ -3749,7 +3821,7 @@
             </div>
           </article>
 
-          <article class="content-card tint-rose">
+          <article class="content-card tint-rose" data-category="Contextualized Learning Materials" data-filetype="DOCX">
             <div class="card-icon-tile" aria-hidden="true">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C83E7D" stroke-width="1.8"><path d="M9 3h6"/><path d="M10 3v6.5L5.5 18a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
             </div>
@@ -3758,7 +3830,9 @@
                 <h3 class="card-title">Grade 10 Science — Electromagnetic Spectrum Lab Guide.docx</h3>
                 <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
               </div>
+                <div class="card-tags"><span class="cat-pill cat-clm">Contextualized Learning Materials</span></div>
               <p class="card-summary">Quarter 2 · Grade 10 · Lab Activity · DOCX · 1.8 MB</p>
+                <p class="card-desc">Low-cost lab guide exploring the EM spectrum using materials available in most schools.</p>
               <div class="card-footer">
                 <span class="card-byline">Uploaded by <strong>Carlo Mendoza</strong></span>
                 <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 10 Science — Electromagnetic Spectrum Lab Guide.docx" data-inspect-meta="Quarter 2 · Grade 10 · Lab Activity · Uploaded by Carlo Mendoza" aria-label="Inspect file">
@@ -3768,7 +3842,7 @@
             </div>
           </article>
 
-          <article class="content-card tint-blue">
+          <article class="content-card tint-blue" data-category="Assessment" data-filetype="PDF">
             <div class="card-icon-tile" aria-hidden="true">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B71CA" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             </div>
@@ -3777,12 +3851,14 @@
                 <h3 class="card-title">Grade 7 Mathematics — Quarterly Summative Exam.pdf</h3>
                 <span class="status-pill status-pending"><span class="status-dot"></span>Pending</span>
               </div>
-              <p class="card-summary">Quarter 2 · Grade 7 · Assessment · PDF · 920 KB</p>
+                <div class="card-tags"><span class="cat-pill cat-as">Assessment</span></div>
+              <p class="card-summary">Quarter 2 · Grade 7 · PDF · 920 KB</p>
+                <p class="card-desc">TOS-aligned summative test with answer key covering Quarter 2 competencies.</p>
               <div class="card-footer">
                 <span class="card-byline">Uploaded by <strong>Miguel Reyes</strong></span>
                 <div class="card-actions">
                   <button type="button" class="btn-soft-purple" data-approve-btn>Approve &amp; Publish</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 7 Mathematics — Quarterly Summative Exam.pdf" data-inspect-meta="Quarter 2 · Grade 7 · Assessment · Uploaded by Miguel Reyes" aria-label="Review file">
+                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 7 Mathematics — Quarterly Summative Exam.pdf" data-inspect-meta="Quarter 2 · Grade 7 · Uploaded by Miguel Reyes" aria-label="Review file">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                   </button>
                 </div>
@@ -4138,7 +4214,7 @@
         </div>
 
         <div id="search-results-stack" class="card-stack">
-          <article class="content-card tint-lavender" data-search-text="grade 6 science tropical weather patterns dlp ramon dela cruz aurora central es">
+          <article class="content-card tint-lavender" data-search-text="grade 6 science tropical weather patterns dlp ramon dela cruz aurora central es" data-category="Lesson Plan (Contextualized)" data-filetype="PDF">
             <div class="card-icon-tile" aria-hidden="true">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </div>
@@ -4147,13 +4223,15 @@
                 <h2 class="card-title">Grade 6 Science — Tropical Weather Patterns DLP.pdf</h2>
                 <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
               </div>
-              <p class="card-summary">Quarter 2 · Grade 6 · Lesson Plan · PDF · 1.9 MB</p>
+                <div class="card-tags"><span class="cat-pill cat-lp">Lesson Plan (Contextualized)</span></div>
+              <p class="card-summary">Quarter 2 · Grade 6 · PDF · 1.9 MB</p>
+                <p class="card-desc">Lesson plan on monsoons and typhoon signals, tied to PAGASA bulletins learners can read at home.</p>
               <div class="card-footer">
                 <span class="card-byline">Uploaded by <strong>Ramon Dela Cruz</strong> · Aurora Central ES</span>
                 <div class="card-actions">
                   <button type="button" class="btn-soft-purple" data-save-repo>+ Add to My Repository</button>
                   <button type="button" class="btn-ghost-download" data-download-trigger aria-label="Download file">Download</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 6 Science — Tropical Weather Patterns DLP.pdf" data-inspect-meta="Quarter 2 · Grade 6 · Lesson Plan · Aurora Central ES" aria-label="View resource">
+                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 6 Science — Tropical Weather Patterns DLP.pdf" data-inspect-meta="Quarter 2 · Grade 6 · Aurora Central ES" aria-label="View resource">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                   </button>
                 </div>
@@ -4161,7 +4239,7 @@
             </div>
           </article>
 
-          <article class="content-card tint-rose" data-search-text="grade 8 english afro-asian literature reading pack clarissa gomez poblacion integrated school">
+          <article class="content-card tint-rose" data-search-text="grade 8 english afro-asian literature reading pack clarissa gomez poblacion integrated school" data-category="Reading Materials" data-filetype="DOCX">
             <div class="card-icon-tile" aria-hidden="true">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C83E7D" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </div>
@@ -4170,7 +4248,9 @@
                 <h2 class="card-title">Grade 8 English — Afro-Asian Literature Reading Pack.docx</h2>
                 <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
               </div>
+                <div class="card-tags"><span class="cat-pill cat-rm">Reading Materials</span></div>
               <p class="card-summary">Quarter 2 · Grade 8 · Module · DOCX · 2.7 MB</p>
+                <p class="card-desc">Curated stories and poems with guided comprehension questions for independent and remedial reading.</p>
               <div class="card-footer">
                 <span class="card-byline">Uploaded by <strong>Clarissa Gomez</strong> · Poblacion Integrated School</span>
                 <div class="card-actions">
@@ -4184,7 +4264,7 @@
             </div>
           </article>
 
-          <article class="content-card tint-blue" data-search-text="grade 10 araling panlipunan globalisasyon interactive slides joel navarro cawayan nhs">
+          <article class="content-card tint-blue" data-search-text="grade 10 araling panlipunan globalisasyon interactive slides joel navarro cawayan nhs" data-category="Contextualized Learning Materials" data-filetype="PPTX">
             <div class="card-icon-tile" aria-hidden="true">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B71CA" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             </div>
@@ -4193,13 +4273,15 @@
                 <h2 class="card-title">Grade 10 Araling Panlipunan — Globalisasyon Interactive Slides.pptx</h2>
                 <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
               </div>
-              <p class="card-summary">Quarter 2 · Grade 10 · Presentation · PPTX · 4.5 MB</p>
+                <div class="card-tags"><span class="cat-pill cat-clm">Contextualized Learning Materials</span></div>
+              <p class="card-summary">Quarter 2 · Grade 10 · PPTX · 4.5 MB</p>
+                <p class="card-desc">Discussion slides on globalization's effect on local livelihoods, with think-pair-share prompts.</p>
               <div class="card-footer">
                 <span class="card-byline">Uploaded by <strong>Joel Navarro</strong> · Cawayan NHS</span>
                 <div class="card-actions">
                   <button type="button" class="btn-soft-purple" data-save-repo>+ Add to My Repository</button>
                   <button type="button" class="btn-ghost-download" data-download-trigger aria-label="Download file">Download</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 10 Araling Panlipunan — Globalisasyon Interactive Slides.pptx" data-inspect-meta="Quarter 2 · Grade 10 · Presentation · Cawayan NHS" aria-label="View resource">
+                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 10 Araling Panlipunan — Globalisasyon Interactive Slides.pptx" data-inspect-meta="Quarter 2 · Grade 10 · Cawayan NHS" aria-label="View resource">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                   </button>
                 </div>
@@ -4207,7 +4289,7 @@
             </div>
           </article>
 
-          <article class="content-card tint-lavender" data-search-text="grade 7 mapeh philippine folk music listening worksheet marisol tan san francisco nhs">
+          <article class="content-card tint-lavender" data-search-text="grade 7 mapeh philippine folk music listening worksheet marisol tan san francisco nhs" data-category="Contextualized Learning Materials" data-filetype="PDF">
             <div class="card-icon-tile" aria-hidden="true">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             </div>
@@ -4216,13 +4298,15 @@
                 <h2 class="card-title">Grade 7 MAPEH — Philippine Folk Music Listening Worksheet.pdf</h2>
                 <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
               </div>
-              <p class="card-summary">Quarter 2 · Grade 7 · Worksheet · PDF · 1.2 MB</p>
+                <div class="card-tags"><span class="cat-pill cat-clm">Contextualized Learning Materials</span></div>
+              <p class="card-summary">Quarter 2 · Grade 7 · PDF · 1.2 MB</p>
+                <p class="card-desc">Listening worksheet pairing regional folk songs with questions on rhythm, melody, and cultural context.</p>
               <div class="card-footer">
                 <span class="card-byline">Uploaded by <strong>Marisol Tan</strong> · San Francisco NHS</span>
                 <div class="card-actions">
                   <button type="button" class="btn-soft-purple" data-save-repo>+ Add to My Repository</button>
                   <button type="button" class="btn-ghost-download" data-download-trigger aria-label="Download file">Download</button>
-                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 7 MAPEH — Philippine Folk Music Listening Worksheet.pdf" data-inspect-meta="Quarter 2 · Grade 7 · Worksheet · San Francisco NHS" aria-label="View resource">
+                  <button type="button" class="circle-arrow-btn" data-inspect-title="Grade 7 MAPEH — Philippine Folk Music Listening Worksheet.pdf" data-inspect-meta="Quarter 2 · Grade 7 · San Francisco NHS" aria-label="View resource">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                   </button>
                 </div>
@@ -4537,65 +4621,88 @@
         <h2 id="upload-modal-title" class="modal-title">Upload New Resource</h2>
         <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
       </div>
-      <form id="upload-form" class="modal-body">
+      <form id="upload-form" class="modal-body" novalidate>
+        <!-- Real file picker. Allowlist is enforced here for UX AND must be re-checked server-side (see SPEC). -->
         <div class="form-field">
-          <label for="up-filename">Resource Title / Filename</label>
-          <input id="up-filename" class="form-input" type="text" placeholder="e.g., Q2 Grade 8 Science — Volcanoes & Earthquakes DLP.pdf" required />
-          <p class="upload-restriction-note">Accepted formats: PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx) — max 50MB</p>
-          <div class="upload-format-chips">
-            <span class="format-chip">PDF</span>
-            <span class="format-chip">DOCX</span>
-            <span class="format-chip">PPTX</span>
-            <span class="format-chip">XLSX</span>
+          <span class="field-label">File</span>
+          <label id="up-dropzone" class="upload-dropzone" for="up-file">
+            <input id="up-file" type="file" class="visually-hidden"
+              accept=".pdf,.docx,.pptx,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+              aria-describedby="up-file-help up-file-error" />
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="dropzone-title">Drag a file here or <u>browse</u></span>
+            <span id="up-file-help" class="dropzone-help">PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx) — max 50 MB</span>
+          </label>
+          <div id="up-file-chip" class="selected-file-chip" hidden>
+            <span id="up-file-ext" class="format-chip">PDF</span>
+            <span id="up-file-name" class="selected-file-name"></span>
+            <span id="up-file-size" class="selected-file-size"></span>
+            <button type="button" id="up-file-clear" class="chip-clear" aria-label="Remove selected file">&times;</button>
           </div>
+          <p id="up-file-error" class="field-error" role="alert"></p>
+        </div>
+        <div class="form-field">
+          <label for="up-filename">Resource Title</label>
+          <input id="up-filename" class="form-input" type="text" maxlength="120" placeholder="e.g., Q2 Grade 8 Science — Volcanoes &amp; Earthquakes DLP" required />
+          <p id="up-title-error" class="field-error" role="alert"></p>
+        </div>
+        <div class="form-field">
+          <label for="up-desc">Short Description <span class="field-hint">(shown on the resource card)</span></label>
+          <textarea id="up-desc" class="form-input form-textarea" rows="2" maxlength="160" placeholder="e.g., Contextualized DLP using Quezon fault-line examples; one 60-minute session." required></textarea>
+          <div class="field-row-between"><p id="up-desc-error" class="field-error" role="alert"></p><span id="up-desc-count" class="char-count">0 / 160</span></div>
         </div>
         <div class="form-grid-2">
           <div class="form-field">
             <label for="up-category">Category</label>
             <select id="up-category" class="form-select">
-              <option value="Lesson Plan">Lesson Plan</option>
-              <option value="Worksheet">Worksheet</option>
-              <option value="Presentation">Presentation</option>
+              <option value="Contextualized Learning Materials">Contextualized Learning Materials</option>
+              <option value="Lesson Plan (Contextualized)">Lesson Plan (Contextualized)</option>
+              <option value="Programs and Interventions">Programs and Interventions</option>
               <option value="Assessment">Assessment</option>
+              <option value="Reading Materials">Reading Materials</option>
             </select>
           </div>
           <div class="form-field">
             <label for="up-subject">Subject Area</label>
             <select id="up-subject" class="form-select">
-              <option value="Science">Science</option>
               <option value="Araling Panlipunan">Araling Panlipunan</option>
-              <option value="Mathematics">Mathematics</option>
               <option value="English">English</option>
+              <option value="Filipino">Filipino</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science" selected>Science</option>
+              <option value="MAPEH">MAPEH</option>
+              <option value="TLE">TLE</option>
+              <option value="Values Education">Values Education</option>
             </select>
           </div>
           <div class="form-field">
             <label for="up-grade">Grade Level</label>
             <select id="up-grade" class="form-select">
-              <option value="Grade 8">Grade 8</option>
               <option value="Grade 7">Grade 7</option>
+              <option value="Grade 8" selected>Grade 8</option>
               <option value="Grade 9">Grade 9</option>
               <option value="Grade 10">Grade 10</option>
             </select>
           </div>
           <div class="form-field">
-            <label for="up-filetype">File Type</label>
-            <select id="up-filetype" class="form-select">
-              <option value="PDF">PDF</option>
-              <option value="DOCX">DOCX</option>
-              <option value="PPTX">PPTX</option>
-              <option value="XLSX">XLSX</option>
-            </select>
+            <span class="field-label">File Type</span>
+            <output id="up-filetype" class="form-input form-output" aria-live="polite">Detected from file</output>
           </div>
+        </div>
+        <div id="up-progress-wrap" class="upload-progress" hidden>
+          <div class="upload-progress-bar"><div id="up-progress-fill" class="upload-progress-fill"></div></div>
+          <span id="up-progress-label" class="upload-progress-label">Uploading… 0%</span>
         </div>
         <div class="modal-footer" style="padding:14px 0 0;border:none;">
           <button type="button" class="btn-secondary" data-close-modal>Cancel</button>
-          <button type="submit" class="btn-primary">Publish Upload</button>
+          <button type="submit" id="up-submit" class="btn-primary">Publish Upload</button>
         </div>
       </form>
+
     </div>
   </div>
 
-  <div id="preview-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+  <div id="preview-modal" class="modal-backdrop side-panel" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
     <div class="modal-card reader-modal-card">
       <div class="modal-header">
         <h2 id="preview-modal-title" class="modal-title">Resource Details<span id="preview-format-badge" class="format-badge">PDF</span></h2>
@@ -4604,6 +4711,11 @@
       <div class="modal-body">
         <h3 id="preview-doc-heading" style="font-size:1.05rem;font-weight:800;">Resource Title</h3>
         <p id="preview-doc-desc" style="font-size:0.9rem;color:var(--text-secondary);">Metadata details</p>
+        <div class="card-tags" id="preview-tags"></div>
+        <p id="preview-doc-brief" class="panel-brief"></p>
+        <!-- Live render target for real uploaded files (PDF iframe / DOCX / PPTX / XLSX summary) -->
+        <div id="reader-live" class="reader-live" hidden></div>
+        <p id="reader-live-note" class="xlsx-note" hidden></p>
 
         <!-- Document/slide-style mock preview: shown for PDF, DOCX, PPTX -->
         <div id="reader-doc-preview" class="reader-preview-area">
@@ -4959,6 +5071,7 @@
       let readerPage = 1;
       let readerPageCount = 4;
       let currentReaderTitle = '';
+      let currentReaderRec = null;
 
       function getFileExt(title) {
         const match = /\.([a-z0-9]+)\s*$/i.exec((title || '').trim());
@@ -4971,14 +5084,44 @@
         readerNextBtn.disabled = readerPage >= readerPageCount;
       }
 
-      function openReaderFor(title, meta) {
-        const ext = getFileExt(title);
-        currentReaderTitle = title || 'Untitled Resource';
-
-        previewDocHeading.textContent = currentReaderTitle;
-        previewDocDesc.textContent = meta || '';
-        previewFormatBadge.textContent = ext;
-
+      /* Uploaded files live only in this tab's memory (object URLs) until the
+         backend + OneDrive integration lands. Keyed by data-file-id on the card. */
+      const uploadedFiles = new Map();
+      const readerLive = document.getElementById('reader-live');
+      const readerLiveNote = document.getElementById('reader-live-note');
+      const previewTags = document.getElementById('preview-tags');
+      const previewBrief = document.getElementById('preview-doc-brief');
+      const CAT_CLASS = {
+        'Contextualized Learning Materials': 'cat-clm', 'Lesson Plan (Contextualized)': 'cat-lp',
+        'Programs and Interventions': 'cat-ip', 'Assessment': 'cat-as', 'Reading Materials': 'cat-rm'
+      };
+      // Viewer libraries load on demand. Sprint 1: vendor these into /vendor for offline use.
+      const LIBS = {
+        mammoth: 'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',
+        jszip: 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+        xlsx: 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'
+      };
+      const libCache = {};
+      function loadLib(key) {
+        if (!libCache[key]) {
+          libCache[key] = new Promise((resolve, reject) => {
+            const sc = document.createElement('script');
+            sc.src = LIBS[key]; sc.async = true;
+            sc.onload = resolve;
+            sc.onerror = () => { delete libCache[key]; reject(new Error('offline')); };
+            document.head.appendChild(sc);
+          });
+        }
+        return libCache[key];
+      }
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+      function catPill(cat) {
+        return cat ? `<span class="cat-pill ${CAT_CLASS[cat] || 'cat-clm'}">${esc(cat)}</span>` : '';
+      }
+      function showMock(ext) {
+        readerLive.hidden = true; readerLive.innerHTML = '';
         if (ext === 'XLSX') {
           readerDocPreview.style.display = 'none';
           readerXlsxSummary.style.display = '';
@@ -4989,13 +5132,96 @@
           readerPageCount = ext === 'PPTX' ? 6 : 4;
           updateReaderPageLabel();
         }
+      }
+
+      async function renderLive(rec) {
+        const ext = rec.ext;
+        readerDocPreview.style.display = 'none';
+        readerXlsxSummary.style.display = 'none';
+        readerLive.hidden = false;
+        readerLive.innerHTML = '<p class="xlsx-note">Preparing preview…</p>';
+        try {
+          if (ext === 'PDF') {
+            readerLive.innerHTML = `<iframe title="PDF preview of ${esc(rec.title)}" src="${rec.url}#view=FitH"></iframe>`;
+          } else if (ext === 'DOCX') {
+            await loadLib('mammoth');
+            const out = await window.mammoth.convertToHtml({ arrayBuffer: await rec.file.arrayBuffer() });
+            const frame = document.createElement('iframe');
+            frame.title = `Document preview of ${rec.title}`;
+            frame.setAttribute('sandbox', ''); // uploaded content is untrusted: no scripts, no same-origin
+            frame.srcdoc = `<!doctype html><meta charset="utf-8"><style>body{font:15px/1.6 system-ui,sans-serif;max-width:68ch;margin:24px auto;padding:0 18px;color:#1a1a2e}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:4px 8px}</style>${out.value}`;
+            readerLive.innerHTML = ''; readerLive.appendChild(frame);
+          } else if (ext === 'PPTX') {
+            await loadLib('jszip');
+            const zip = await window.JSZip.loadAsync(await rec.file.arrayBuffer());
+            const slides = Object.keys(zip.files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n))
+              .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
+            if (!slides.length) throw new Error('No slides found');
+            const html = [];
+            for (let i = 0; i < slides.length; i++) {
+              const xml = await zip.file(slides[i]).async('string');
+              // <a:t> text is already XML-escaped, so it is safe to place as HTML text.
+              const paras = [...xml.matchAll(/<a:p>([\s\S]*?)<\/a:p>/g)]
+                .map((m) => [...m[1].matchAll(/<a:t>([^<]*)<\/a:t>/g)].map((t) => t[1]).join(''))
+                .filter(Boolean);
+              const [head, ...rest] = paras;
+              html.push(`<div class="slide-frame"><div class="slide-no">Slide ${i + 1} of ${slides.length}</div><h4>${head || '(No title)'}</h4><ul>${rest.map((r) => `<li>${r}</li>`).join('')}</ul></div>`);
+            }
+            readerLive.innerHTML = `<div class="slide-stack">${html.join('')}</div><p class="xlsx-note">Text-only slide preview. Download to see layout, images and animations.</p>`;
+          } else if (ext === 'XLSX') {
+            await loadLib('xlsx');
+            const wb = window.XLSX.read(await rec.file.arrayBuffer(), { type: 'array' });
+            const first = wb.Sheets[wb.SheetNames[0]];
+            const range = first && first['!ref'] ? window.XLSX.utils.decode_range(first['!ref']) : { s: { r: 0, c: 0 }, e: { r: 0, c: 0 } };
+            const rows = window.XLSX.utils.sheet_to_json(first, { header: 1, blankrows: false }).slice(0, 4);
+            readerLive.innerHTML = `
+              <div class="xlsx-summary-grid">
+                <div class="xlsx-stat-tile"><div class="stat-big">${wb.SheetNames.length}</div><div class="stat-label">Sheets</div></div>
+                <div class="xlsx-stat-tile"><div class="stat-big">${range.e.r - range.s.r + 1}</div><div class="stat-label">Rows (Sheet 1)</div></div>
+                <div class="xlsx-stat-tile"><div class="stat-big">${range.e.c - range.s.c + 1}</div><div class="stat-label">Columns</div></div>
+              </div>
+              <p class="xlsx-note"><strong>Sheets:</strong> ${wb.SheetNames.map(esc).join(' · ')}</p>
+              <table class="xlsx-mini-table"><tbody>${rows.map((r, ri) => `<tr>${Array.from(r).slice(0, 5).map((c) => ri === 0 ? `<th>${esc(c ?? '')}</th>` : `<td>${esc(c ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table>
+              <p class="xlsx-note">Excel files show a summary only. Download the file to work with the full spreadsheet.</p>`;
+          }
+        } catch (err) {
+          showMock(ext);
+          readerLiveNote.hidden = false;
+          readerLiveNote.textContent = 'Full preview needs internet the first time (viewer not cached yet). Download the file to open it now.';
+        }
+      }
+
+      function openReaderFor(title, meta, extra = {}) {
+        const ext = getFileExt(title);
+        currentReaderTitle = title || 'Untitled Resource';
+        currentReaderRec = extra.fileId ? uploadedFiles.get(extra.fileId) || null : null;
+
+        previewDocHeading.textContent = currentReaderTitle;
+        previewDocDesc.textContent = meta || '';
+        previewFormatBadge.textContent = ext;
+        previewTags.innerHTML = catPill(extra.category);
+        previewBrief.textContent = extra.desc || '';
+        previewBrief.hidden = !extra.desc;
+        readerLiveNote.hidden = true;
+        previewDownloadBtn.classList.toggle('is-highlight', ext === 'XLSX');
+        previewDownloadBtn.textContent = ext === 'XLSX' ? 'Download Excel File' : 'Download File';
+
+        if (currentReaderRec) renderLive(currentReaderRec);
+        else showMock(ext);
 
         openModal('preview-modal');
       }
 
-      document.querySelectorAll('[data-inspect-title]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          openReaderFor(btn.dataset.inspectTitle, btn.dataset.inspectMeta);
+      // Event delegation so cards created by the upload flow open the side panel too.
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-inspect-title]');
+        if (!btn) return;
+        const card = btn.closest('.content-card');
+        const descEl = card ? card.querySelector('.card-desc') : null;
+        openReaderFor(btn.dataset.inspectTitle, btn.dataset.inspectMeta, {
+          category: card ? card.dataset.category : '',
+          desc: descEl ? descEl.textContent.trim() : '',
+          fileId: card ? card.dataset.fileId : ''
         });
       });
 
@@ -5014,7 +5240,14 @@
       });
 
       previewDownloadBtn.addEventListener('click', () => {
-        showToast(`Downloading ${currentReaderTitle}... (front-end preview only)`);
+        if (currentReaderRec) {
+          const a = document.createElement('a');
+          a.href = currentReaderRec.url; a.download = currentReaderRec.file.name;
+          document.body.appendChild(a); a.click(); a.remove();
+          showToast(`Downloading ${currentReaderRec.file.name}`);
+          return;
+        }
+        showToast(`Downloading ${currentReaderTitle}... (sample file, front-end preview only)`);
       });
 
       previewSaveRepoBtn.addEventListener('click', () => {
@@ -5062,6 +5295,187 @@
           viewToggleCardsBtn.setAttribute('aria-pressed', 'false');
         });
       }
+
+
+      /* ----------------------------------------------------------------------
+         Upload flow — client validation mirrors the server rules in the SPEC
+         (allowlist PDF/DOCX/PPTX/XLSX, max 50 MB). Client checks are UX only;
+         the API must re-validate extension, MIME type and file signature.
+         ---------------------------------------------------------------------- */
+      const UPLOAD_MAX_BYTES = 50 * 1024 * 1024;
+      const UPLOAD_ALLOWED = { pdf: 'PDF', docx: 'DOCX', pptx: 'PPTX', xlsx: 'XLSX' };
+      const upForm = document.getElementById('upload-form');
+      const upFile = document.getElementById('up-file');
+      const upDrop = document.getElementById('up-dropzone');
+      const upChip = document.getElementById('up-file-chip');
+      const upFileErr = document.getElementById('up-file-error');
+      const upTitle = document.getElementById('up-filename');
+      const upTitleErr = document.getElementById('up-title-error');
+      const upDesc = document.getElementById('up-desc');
+      const upDescErr = document.getElementById('up-desc-error');
+      const upDescCount = document.getElementById('up-desc-count');
+      const upType = document.getElementById('up-filetype');
+      const upProgWrap = document.getElementById('up-progress-wrap');
+      const upProgFill = document.getElementById('up-progress-fill');
+      const upProgLabel = document.getElementById('up-progress-label');
+      const upSubmit = document.getElementById('up-submit');
+      let selectedFile = null;
+
+      function fmtSize(bytes) {
+        if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
+      function setErr(el, input, msg) {
+        el.textContent = msg || '';
+        if (input) input.classList.toggle('is-invalid', !!msg);
+      }
+      function extOf(file) { return (file.name.split('.').pop() || '').toLowerCase(); }
+      function validateFile(file) {
+        if (!file) return 'Choose a file to upload.';
+        if (!UPLOAD_ALLOWED[extOf(file)]) return `".${extOf(file)}" files can't be uploaded here. Use PDF, DOCX, PPTX, or XLSX.`;
+        if (file.size === 0) return 'This file is empty. Check it and choose it again.';
+        if (file.size > UPLOAD_MAX_BYTES) return `This file is ${fmtSize(file.size)}; the limit is 50 MB. Try compressing images or splitting the file.`;
+        return '';
+      }
+      function clearSelected() {
+        selectedFile = null; upChip.hidden = true; upType.textContent = 'Detected from file';
+      }
+      function acceptFile(file) {
+        const msg = validateFile(file);
+        upDrop.classList.toggle('has-error', !!msg);
+        setErr(upFileErr, null, msg);
+        if (msg) { upFile.value = ''; clearSelected(); return; }
+        selectedFile = file;
+        const ext = UPLOAD_ALLOWED[extOf(file)];
+        document.getElementById('up-file-ext').textContent = ext;
+        document.getElementById('up-file-name').textContent = file.name;
+        document.getElementById('up-file-size').textContent = fmtSize(file.size);
+        upChip.hidden = false;
+        upType.textContent = ext;
+        if (!upTitle.value.trim()) upTitle.value = file.name.replace(/\.[^.]+$/, '').replace(/_+/g, ' ');
+      }
+      function resetUpload() {
+        upForm.reset(); clearSelected(); upProgWrap.hidden = true;
+        upProgFill.style.width = '0'; upSubmit.disabled = false; upDescCount.textContent = '0 / 160';
+        [upFileErr, upTitleErr, upDescErr].forEach((el) => { el.textContent = ''; });
+        [upTitle, upDesc].forEach((el) => el.classList.remove('is-invalid'));
+        upDrop.classList.remove('has-error');
+      }
+
+      upFile.addEventListener('change', () => acceptFile(upFile.files[0]));
+      document.getElementById('up-file-clear').addEventListener('click', () => { upFile.value = ''; clearSelected(); });
+      ['dragenter', 'dragover'].forEach((ev) => upDrop.addEventListener(ev, (e) => { e.preventDefault(); upDrop.classList.add('is-dragover'); }));
+      ['dragleave', 'drop'].forEach((ev) => upDrop.addEventListener(ev, (e) => { e.preventDefault(); upDrop.classList.remove('is-dragover'); }));
+      upDrop.addEventListener('drop', (e) => { if (e.dataTransfer.files.length) acceptFile(e.dataTransfer.files[0]); });
+      upDesc.addEventListener('input', () => {
+        upDescCount.textContent = `${upDesc.value.length} / 160`;
+        if (upDesc.value.trim()) setErr(upDescErr, upDesc, '');
+      });
+      upTitle.addEventListener('input', () => { if (upTitle.value.trim()) setErr(upTitleErr, upTitle, ''); });
+      upTitle.addEventListener('blur', () => setErr(upTitleErr, upTitle, upTitle.value.trim() ? '' : 'Add a title so teachers can find this resource.'));
+      upDesc.addEventListener('blur', () => setErr(upDescErr, upDesc, upDesc.value.trim() ? '' : 'Add a one-line description of the material.'));
+
+      function buildUploadedCard(rec) {
+        const art = document.createElement('article');
+        const tint = { PDF: 'tint-lavender', DOCX: 'tint-rose', PPTX: 'tint-blue', XLSX: 'tint-blue' }[rec.ext];
+        art.className = `content-card ${tint}`;
+        Object.assign(art.dataset, { category: rec.category, subject: rec.subject, grade: rec.grade, filetype: rec.ext, fileId: rec.id });
+        const meta = `${rec.grade} · ${rec.subject} · ${rec.ext} · ${fmtSize(rec.file.size)}`;
+        art.innerHTML = `
+          <div class="card-icon-tile" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5B2EC9" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="card-body">
+            <div class="card-top-row">
+              <h2 class="card-title">${esc(rec.title)}</h2>
+              <span class="status-pill status-published"><span class="status-dot"></span>Published</span>
+            </div>
+            <div class="card-tags">${catPill(rec.category)}</div>
+            <p class="card-summary">${esc(meta)}</p>
+            <p class="card-desc">${esc(rec.desc)}</p>
+            <div class="card-footer">
+              <span class="card-byline">Uploaded by <strong>Maria Clara Santos</strong> · just now</span>
+              <button type="button" class="circle-arrow-btn" aria-label="View ${esc(rec.title)}"
+                data-inspect-title="${esc(rec.title)}" data-inspect-meta="${esc(meta)} · San Francisco NHS">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>`;
+        return art;
+      }
+
+      upForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fileMsg = validateFile(selectedFile);
+        setErr(upFileErr, null, fileMsg); upDrop.classList.toggle('has-error', !!fileMsg);
+        setErr(upTitleErr, upTitle, upTitle.value.trim() ? '' : 'Add a title so teachers can find this resource.');
+        setErr(upDescErr, upDesc, upDesc.value.trim() ? '' : 'Add a one-line description of the material.');
+        const firstBad = fileMsg ? upFile : !upTitle.value.trim() ? upTitle : !upDesc.value.trim() ? upDesc : null;
+        if (firstBad) { firstBad.focus(); return; }
+
+        const ext = UPLOAD_ALLOWED[extOf(selectedFile)];
+        let title = upTitle.value.trim();
+        if (!title.toLowerCase().endsWith('.' + ext.toLowerCase())) title += '.' + ext.toLowerCase();
+        const rec = {
+          id: 'up-' + Date.now(), file: selectedFile, url: URL.createObjectURL(selectedFile), ext, title,
+          desc: upDesc.value.trim(), category: document.getElementById('up-category').value,
+          subject: document.getElementById('up-subject').value, grade: document.getElementById('up-grade').value
+        };
+
+        // Simulated transfer: replace with Graph upload-session progress when the API exists.
+        upSubmit.disabled = true; upProgWrap.hidden = false;
+        let pct = 0;
+        const tick = setInterval(() => {
+          pct = Math.min(100, pct + 10);
+          upProgFill.style.width = pct + '%';
+          upProgLabel.textContent = pct < 100 ? `Uploading… ${pct}%` : 'Upload complete';
+          if (pct >= 100) {
+            clearInterval(tick);
+            uploadedFiles.set(rec.id, rec);
+            const stack = document.getElementById('teacher-card-stack');
+            stack.insertBefore(buildUploadedCard(rec), stack.firstElementChild);
+            applyTeacherFilters();
+            closeAllModals();
+            resetUpload();
+            showToast(`"${rec.title}" published to San Francisco NHS repository.`);
+          }
+        }, 80);
+      });
+
+      /* Teacher dashboard filter pills (Category / Subject / Grade / File Type) */
+      const teacherFilters = { category: 'All', subject: 'All', grade: 'All', filetype: 'All' };
+      function applyTeacherFilters() {
+        document.querySelectorAll('#teacher-card-stack .content-card').forEach((card) => {
+          const ok = Object.entries(teacherFilters).every(([k, v]) => v === 'All' || card.dataset[k] === v);
+          card.style.display = ok ? '' : 'none';
+        });
+      }
+      document.querySelectorAll('[data-filter-btn]').forEach((btn) => {
+        const key = btn.dataset.filterBtn;
+        const menu = document.querySelector(`[data-filter-menu="${key}"]`);
+        if (!menu) return;
+        const label = btn.querySelector('span');
+        const base = label.textContent.split(':')[0];
+        btn.setAttribute('aria-expanded', 'false');
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = !menu.classList.contains('is-open');
+          document.querySelectorAll('[data-filter-menu].is-open').forEach((m) => m.classList.remove('is-open'));
+          menu.classList.toggle('is-open', open);
+          btn.setAttribute('aria-expanded', String(open));
+        });
+        menu.querySelectorAll('[data-filter-val]').forEach((opt) => {
+          opt.addEventListener('click', () => {
+            teacherFilters[key] = opt.dataset.filterVal;
+            menu.querySelectorAll('.filter-option').forEach((o) => o.classList.toggle('is-active', o === opt));
+            label.textContent = `${base}: ${opt.dataset.filterVal}`;
+            menu.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+            applyTeacherFilters();
+          });
+        });
+      });
+      document.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter-menu].is-open').forEach((m) => m.classList.remove('is-open'));
+      });
 
       // Resolve the screen to show on first load: a shared/bookmarked link
       // (e.g. #teacher-dashboard) or a browser refresh should land the user
